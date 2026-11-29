@@ -47,6 +47,8 @@ topic and repoint the tests.
 3. When it's ready to share, add its id to `public_topics` and set `published_on`.
 4. Cite any new books or datasets on the Sources page (`live/sources_live.ex`).
 
+The topic backlog lives in [docs/topic-ideas/README.md](docs/topic-ideas/README.md).
+
 ### Site identity
 
 Name, home title, default description and author live in `lib/load_bearing_bits_web/seo.ex`.

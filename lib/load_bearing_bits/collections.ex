@@ -31,6 +31,14 @@ defmodule LoadBearingBits.Collections do
       order: 1
     },
     %{
+      id: :algorithms,
+      slug: "algorithms",
+      # TODO(andrew) Working name and placeholder description.
+      name: "Algorithms and Data Structures",
+      description: "Placeholder: TODO(andrew) describe this collection.",
+      order: 2
+    },
+    %{
       id: :point_loads,
       slug: "point-loads",
       name: "Point Loads",

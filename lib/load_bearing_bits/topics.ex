@@ -51,9 +51,275 @@ defmodule LoadBearingBits.Topics do
         },
         %{key: :part_two, number: "02", label: "Part Two", path: nil}
       ]
-    }
+    },
+    # CS 680 skeletons (docs/topic-ideas/README.md). Hooks are drafts; descriptions are placeholders.
+    %{
+      id: :huffman_coding,
+      tags: [:compression, :greedy, :data_structures],
+      collection: :algorithms,
+      kind: :series,
+      published_on: nil,
+      summary: nil,
+      featured: false,
+      prerequisites: [:asymptotic_notation],
+      number: "01",
+      label: "Huffman Coding",
+      description: "Placeholder: TODO(andrew) write this topic's description.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/huffman-coding"},
+        %{
+          key: :entropy,
+          number: "01",
+          label: "How Small Can It Get?",
+          path: "/huffman-coding-entropy"
+        },
+        %{
+          key: :greedy_choice,
+          number: "02",
+          label: "The Greedy Choice",
+          path: "/huffman-coding-greedy-choice"
+        },
+        %{
+          key: :building_the_tree,
+          number: "03",
+          label: "Building the Tree",
+          path: "/huffman-coding-building-the-tree"
+        },
+        %{
+          key: :bits_on_disk,
+          number: "04",
+          label: "Bits on Disk",
+          path: "/huffman-coding-bits-on-disk"
+        },
+        %{
+          key: :round_trip,
+          number: "05",
+          label: "Proving Nothing Got Lost",
+          path: "/huffman-coding-round-trip"
+        }
+      ]
+    },
+    %{
+      id: :heaps,
+      tags: [:data_structures, :sorting, :graphs],
+      collection: :algorithms,
+      kind: :series,
+      published_on: nil,
+      summary: nil,
+      featured: false,
+      prerequisites: [:asymptotic_notation, :loop_invariants],
+      number: "02",
+      label: "Heaps",
+      description: "Placeholder: TODO(andrew) write this topic's description.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/heaps"},
+        %{
+          key: :tree_in_an_array,
+          number: "01",
+          label: "A Tree in an Array",
+          path: "/heaps-tree-in-an-array"
+        },
+        %{key: :heapsort, number: "02", label: "Heapsort", path: "/heaps-heapsort"},
+        %{
+          key: :prims_algorithm,
+          number: "03",
+          label: "Prim's and Decrease-Key",
+          path: "/heaps-prims-algorithm"
+        },
+        %{
+          key: :searching,
+          number: "04",
+          label: "Where Heaps Fall Apart",
+          path: "/heaps-searching"
+        }
+      ]
+    },
+    %{
+      id: :balanced_trees,
+      tags: [:data_structures, :searching],
+      collection: :algorithms,
+      kind: :series,
+      published_on: nil,
+      summary: nil,
+      featured: false,
+      prerequisites: [:asymptotic_notation],
+      number: "03",
+      label: "Balanced Trees",
+      description: "Placeholder: TODO(andrew) write this topic's description.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/balanced-trees"},
+        %{
+          key: :how_bsts_rot,
+          number: "01",
+          label: "How a BST Rots",
+          path: "/balanced-trees-how-bsts-rot"
+        },
+        %{
+          key: :rotations,
+          number: "02",
+          label: "Four Rotations",
+          path: "/balanced-trees-rotations"
+        },
+        %{
+          key: :height_bound,
+          number: "03",
+          label: "Why the Height Stays Small",
+          path: "/balanced-trees-height-bound"
+        },
+        %{
+          key: :avl_vs_red_black,
+          number: "04",
+          label: "AVL vs. Red-Black",
+          path: "/balanced-trees-avl-vs-red-black"
+        }
+      ]
+    },
     # Foundations: short primers on the basics. Registry order is the suggested reading order.
+    %{
+      id: :asymptotic_notation,
+      tags: [:complexity],
+      collection: :foundations,
+      kind: :foundation,
+      published_on: nil,
+      summary: nil,
+      featured: false,
+      prerequisites: [],
+      number: "04",
+      label: "Big-O, Big-Omega and Big-Theta",
+      description: "Placeholder: TODO(andrew) write this topic's description.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/asymptotic-notation"}
+      ]
+    },
+    %{
+      id: :loop_invariants,
+      tags: [:complexity],
+      collection: :foundations,
+      kind: :foundation,
+      published_on: nil,
+      summary: nil,
+      featured: false,
+      prerequisites: [],
+      number: "05",
+      label: "Loop Invariants",
+      description: "Placeholder: TODO(andrew) write this topic's description.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/loop-invariants"}
+      ]
+    },
+    %{
+      id: :recurrences,
+      tags: [:complexity, :sorting],
+      collection: :foundations,
+      kind: :foundation,
+      published_on: nil,
+      summary: nil,
+      featured: false,
+      prerequisites: [:asymptotic_notation],
+      number: "06",
+      label: "Recurrences and the Master Theorem",
+      description: "Placeholder: TODO(andrew) write this topic's description.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/recurrences"}
+      ]
+    },
+    %{
+      id: :depth_first_search,
+      tags: [:graphs, :searching],
+      collection: :foundations,
+      kind: :foundation,
+      published_on: nil,
+      summary: nil,
+      featured: false,
+      prerequisites: [],
+      number: "07",
+      label: "Depth-First Search",
+      description: "Placeholder: TODO(andrew) write this topic's description.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/depth-first-search"}
+      ]
+    },
     # Point Loads: single-page quickies, one idea each.
+    %{
+      id: :heapify_is_linear,
+      tags: [:data_structures, :complexity],
+      collection: :point_loads,
+      kind: :point_load,
+      published_on: nil,
+      summary: nil,
+      featured: false,
+      prerequisites: [:asymptotic_notation],
+      number: "08",
+      label: "Why Heapify Is O(n)",
+      description: "Placeholder: TODO(andrew) write this topic's description.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/heapify-is-linear"}
+      ]
+    },
+    %{
+      id: :dna_query_length,
+      tags: [:strings, :searching],
+      collection: :point_loads,
+      kind: :point_load,
+      published_on: nil,
+      summary: nil,
+      featured: false,
+      prerequisites: [],
+      number: "09",
+      label: "How Long Should a DNA Query Be?",
+      description: "Placeholder: TODO(andrew) write this topic's description.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/dna-query-length"}
+      ]
+    },
+    %{
+      id: :quicksort_worst_case,
+      tags: [:sorting],
+      collection: :point_loads,
+      kind: :point_load,
+      published_on: nil,
+      summary: nil,
+      featured: false,
+      prerequisites: [:recurrences],
+      number: "10",
+      label: "Quicksort's Worst Case",
+      description: "Placeholder: TODO(andrew) write this topic's description.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/quicksort-worst-case"}
+      ]
+    },
+    %{
+      id: :benchmarking,
+      tags: [:performance],
+      collection: :point_loads,
+      kind: :point_load,
+      published_on: nil,
+      summary: nil,
+      featured: false,
+      prerequisites: [],
+      number: "11",
+      label: "Benchmarking Without Lying to Yourself",
+      description: "Placeholder: TODO(andrew) write this topic's description.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/benchmarking"}
+      ]
+    },
+    %{
+      id: :linked_list_insertion_sort,
+      tags: [:sorting, :data_structures],
+      collection: :point_loads,
+      kind: :point_load,
+      published_on: nil,
+      summary: nil,
+      featured: false,
+      prerequisites: [],
+      number: "12",
+      label: "Insertion Sort on a Linked List Isn't Faster",
+      description: "Placeholder: TODO(andrew) write this topic's description.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/linked-list-insertion-sort"}
+      ]
+    }
   ]
 
   def all, do: @topics
