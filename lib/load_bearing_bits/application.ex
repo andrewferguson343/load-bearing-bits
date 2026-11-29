@@ -12,6 +12,7 @@ defmodule LoadBearingBits.Application do
       LoadBearingBits.Repo,
       {DNSCluster, query: Application.get_env(:load_bearing_bits, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: LoadBearingBits.PubSub},
+      LoadBearingBitsWeb.RateLimiter,
       # Start a worker by calling: LoadBearingBits.Worker.start_link(arg)
       # {LoadBearingBits.Worker, arg},
       # Start to serve requests, typically the last entry

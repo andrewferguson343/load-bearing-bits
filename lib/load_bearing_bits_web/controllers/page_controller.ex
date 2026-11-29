@@ -23,8 +23,10 @@ defmodule LoadBearingBitsWeb.PageController do
   def about(conn, _params) do
     render(conn, :about,
       page_title: "About",
-      # TODO(andrew) Placeholder description.
-      page_description: "Placeholder: TODO(andrew) describe the About page."
+      # Copied from Load Bearing Math with the site name swapped.
+      page_description:
+        "Andrew Ferguson, the software engineer behind Load Bearing Bits, on the math that systems quietly depend on and how he works and teaches.",
+      json_ld: LoadBearingBitsWeb.SEO.person_json_ld()
     )
   end
 

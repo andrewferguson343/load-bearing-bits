@@ -43,3 +43,5 @@ config :phoenix,
 # Tests exercise the gate with the scaffold's example topic (config.exs keeps it private).
 # When you replace the example, list a real topic here or drop this override.
 config :load_bearing_bits, public_topics: [:example]
+
+config :load_bearing_bits, :admin_basic_auth, username: "admin", password: "secret"

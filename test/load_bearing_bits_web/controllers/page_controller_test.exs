@@ -58,10 +58,10 @@ defmodule LoadBearingBitsWeb.PageControllerTest do
     end
 
     test "every page has the site footer with its links", %{conn: conn} do
-      for path <- [~p"/", ~p"/topics", ~p"/articles", ~p"/about", ~p"/sources"] do
+      for path <- [~p"/", ~p"/topics", ~p"/articles", ~p"/about", ~p"/work-with-me", ~p"/sources"] do
         page = doc(conn, path)
 
-        for id <- ~w(footer-about footer-topics footer-sources) do
+        for id <- ~w(footer-about footer-work footer-topics footer-sources) do
           assert has?(page, "#site-footer ##{id}"), "#{path} is missing ##{id}"
         end
       end
@@ -75,8 +75,15 @@ defmodule LoadBearingBitsWeb.PageControllerTest do
     end
   end
 
-  test "GET /about renders", %{conn: conn} do
-    assert has?(doc(conn, ~p"/about"), "#about-page")
+  test "GET /about has every section and points to topics first", %{conn: conn} do
+    page = doc(conn, ~p"/about")
+
+    for id <- ~w(about-page about-mission about-who about-teaching about-site about-personal) do
+      assert has?(page, "##{id}"), "missing ##{id}"
+    end
+
+    assert has?(page, ~s(#about-topics[href="/topics"]))
+    assert has?(page, ~s(#about-work[href="/work-with-me"]))
   end
 
   test "GET /sources renders", %{conn: conn} do
