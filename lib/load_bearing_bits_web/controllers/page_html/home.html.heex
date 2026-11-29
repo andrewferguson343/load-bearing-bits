@@ -1,0 +1,180 @@
+<Layouts.app flash={@flash}>
+  <div class="lbb-landing">
+    <%!-- Hero --%>
+    <section
+      id="landing-hero"
+      class="lbb-hero lbb-landing-hero"
+      aria-labelledby="landing-hero-title"
+    >
+      <h1 id="landing-hero-title" class="lbb-hero-title">
+        <%!-- TODO(andrew) Placeholder hero headline and lede. --%>
+        Placeholder: TODO(andrew) hero headline
+      </h1>
+      <p class="lbb-hero-lede">
+        Placeholder: TODO(andrew) hero lede.
+      </p>
+      <div class="lbb-landing-hero-actions">
+        <.button
+          :if={@featured}
+          id="hero-start"
+          navigate={LoadBearingBits.Topics.entry_path(@featured)}
+          variant="primary"
+        >
+          Start with {@featured.label} <span aria-hidden="true">&rarr;</span>
+        </.button>
+        <.button id="hero-browse" navigate={~p"/topics"}>Browse all topics</.button>
+      </div>
+    </section>
+
+    <%!-- Featured --%>
+    <section :if={@featured} id="landing-featured" aria-labelledby="featured-heading">
+      <.section_heading id="featured-heading" title="Featured" />
+      <.link
+        id={"featured-#{@featured.id}"}
+        navigate={LoadBearingBits.Topics.entry_path(@featured)}
+        class="lbb-featured-card"
+      >
+        <div class="lbb-featured-meta">
+          <Layouts.type_badge kind={@featured.kind} />
+          <span>
+            {pluralize(
+              LoadBearingBits.Topics.published_lesson_count(@featured),
+              "part"
+            )}
+          </span>
+        </div>
+        <h3 class="lbb-featured-title">
+          {@featured.label} <span class="lbb-topic-entry-arrow" aria-hidden="true">&rarr;</span>
+        </h3>
+        <p class="lbb-featured-summary">{@featured.description}</p>
+      </.link>
+    </section>
+
+    <%!-- Recently posted --%>
+    <section id="landing-recent" aria-labelledby="recent-heading">
+      <.section_heading
+        id="recent-heading"
+        title="Recently posted"
+        link={~p"/topics"}
+        link_label="All topics"
+      />
+      <ol class="lbb-recent-list">
+        <li :for={topic <- @recent} id={"recent-#{topic.id}"}>
+          <.link
+            navigate={LoadBearingBits.Topics.entry_path(topic)}
+            class="lbb-recent-item"
+          >
+            <div class="lbb-recent-meta">
+              <Layouts.type_badge kind={topic.kind} />
+              <span
+                :if={LoadBearingBits.Topics.new?(topic, @today)}
+                class="lbb-tag lbb-tag--new"
+              >
+                New
+              </span>
+            </div>
+            <h3 class="lbb-recent-title">{topic.label}</h3>
+            <p class="lbb-recent-summary">
+              {LoadBearingBits.Topics.card_summary(topic)}
+            </p>
+            <Layouts.tag_labels tags={LoadBearingBits.Tags.for_topic(topic)} />
+          </.link>
+        </li>
+      </ol>
+    </section>
+
+    <%!-- Collections --%>
+    <section id="landing-collections" aria-labelledby="collections-heading">
+      <.section_heading id="collections-heading" title="Collections" />
+      <div class="lbb-collection-grid">
+        <.link
+          :for={card <- @collections}
+          id={"collection-#{card.collection.slug}"}
+          navigate={collection_path(card.collection)}
+          class="lbb-collection-card"
+        >
+          <h3 class="lbb-collection-name">{card.collection.name}</h3>
+          <p class="lbb-collection-description">{card.collection.description}</p>
+          <p class="lbb-collection-count">
+            <%= cond do %>
+              <% card.count > 0 and card.upcoming > 0 -> %>
+                {pluralize(card.count, "topic")} · {card.upcoming} more coming
+              <% card.count > 0 -> %>
+                {pluralize(card.count, "topic")}
+              <% true -> %>
+                Coming soon
+            <% end %>
+          </p>
+        </.link>
+      </div>
+    </section>
+
+    <%!-- Point Loads: hidden until the first one is public; dev builds show a reminder instead. --%>
+    <p :if={@point_loads == [] and @dev_routes?} id="dev-note-point-loads" class="lbb-dev-note">
+      Dev only: the Point Loads section is hidden on the live site until the first Point Load is
+      published.
+    </p>
+    <section
+      :if={@point_loads != []}
+      id="landing-point-loads"
+      aria-labelledby="point-loads-heading"
+    >
+      <.section_heading
+        id="point-loads-heading"
+        title={@point_loads_collection.name}
+        link={collection_path(@point_loads_collection)}
+        link_label="All Point Loads"
+      >
+        <:tagline>{@point_loads_collection.description}</:tagline>
+      </.section_heading>
+      <div class="lbb-point-load-strip">
+        <.link
+          :for={topic <- @point_loads}
+          id={"point-load-#{topic.id}"}
+          navigate={LoadBearingBits.Topics.entry_path(topic)}
+          class="lbb-point-load-card"
+        >
+          <h3 class="lbb-point-load-title">{topic.label}</h3>
+          <p class="lbb-point-load-summary">
+            {LoadBearingBits.Topics.card_summary(topic)}
+          </p>
+        </.link>
+      </div>
+    </section>
+
+    <%!-- Foundations: short primers on the basics, in suggested reading order.
+         Hidden until the first one is public; dev builds show a reminder instead. --%>
+    <p :if={@foundations == [] and @dev_routes?} id="dev-note-foundations" class="lbb-dev-note">
+      Dev only: the Foundations section is hidden on the live site until the first foundation is
+      published.
+    </p>
+    <section
+      :if={@foundations != []}
+      id="landing-foundations"
+      aria-labelledby="foundations-heading"
+    >
+      <.section_heading
+        id="foundations-heading"
+        title={@foundations_collection.name}
+        link={collection_path(@foundations_collection)}
+        link_label="All foundations"
+      >
+        <:tagline>{@foundations_collection.description}</:tagline>
+      </.section_heading>
+      <div class="lbb-point-load-strip">
+        <.link
+          :for={{topic, n} <- Enum.with_index(@foundations, 1)}
+          id={"foundation-#{topic.id}"}
+          navigate={LoadBearingBits.Topics.entry_path(topic)}
+          class="lbb-point-load-card"
+        >
+          <span class="lbb-foundation-step">{String.pad_leading("#{n}", 2, "0")}</span>
+          <h3 class="lbb-point-load-title">{topic.label}</h3>
+          <p class="lbb-point-load-summary">
+            {LoadBearingBits.Topics.card_summary(topic)}
+          </p>
+        </.link>
+      </div>
+    </section>
+  </div>
+</Layouts.app>

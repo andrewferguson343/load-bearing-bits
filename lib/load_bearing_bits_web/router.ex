@@ -1,0 +1,70 @@
+defmodule LoadBearingBitsWeb.Router do
+  use LoadBearingBitsWeb, :router
+
+  import LoadBearingBitsWeb.SEO, only: [put_canonical_path: 2]
+
+  pipeline :browser do
+    plug :accepts, ["html"]
+    plug :fetch_session
+    plug :fetch_live_flash
+    plug :put_root_layout, html: {LoadBearingBitsWeb.Layouts, :root}
+    plug :protect_from_forgery
+    plug :put_secure_browser_headers
+    plug LoadBearingBitsWeb.ContentSecurityPolicy
+    plug :put_canonical_path
+  end
+
+  # Deploy health check for Railway (see HealthController and railway.json).
+  scope "/", LoadBearingBitsWeb do
+    get "/health", HealthController, :show
+  end
+
+  # Crawler files, served dynamically so they can use the configured host.
+  scope "/", LoadBearingBitsWeb do
+    get "/robots.txt", SitemapController, :robots
+    get "/sitemap.xml", SitemapController, :sitemap
+  end
+
+  scope "/", LoadBearingBitsWeb do
+    pipe_through :browser
+
+    get "/", PageController, :home
+    get "/about", PageController, :about
+    get "/topics", PageController, :topics
+    get "/articles", PageController, :articles
+    get "/collections/:slug", PageController, :collection
+    get "/tags/:slug", PageController, :tag
+
+    live "/sources", SourcesLive
+
+    # One live_session per topic, so TopicAuth gates its pages behind `public_topics`.
+    live_session :example, on_mount: {LoadBearingBitsWeb.TopicAuth, :example} do
+      live "/example", ExampleLive
+      live "/example-part-one", ExamplePartOneLive
+    end
+  end
+
+  # Enable LiveDashboard and Swoosh mailbox preview in development
+  if Application.compile_env(:load_bearing_bits, :dev_routes) do
+    # If you want to use the LiveDashboard in production, you should put
+    # it behind authentication and allow only admins to access it.
+    import Phoenix.LiveDashboard.Router
+
+    scope "/dev" do
+      pipe_through :browser
+
+      live_dashboard "/dashboard",
+        metrics: LoadBearingBitsWeb.Telemetry,
+        csp_nonce_assign_key: :csp_nonce
+
+      forward "/mailbox", Plug.Swoosh.MailboxPreview
+    end
+
+    # Preview the branded error pages: /dev/errors/404, /dev/errors/500
+    scope "/dev", LoadBearingBitsWeb do
+      pipe_through :browser
+
+      get "/errors/:status", ErrorPreviewController, :show
+    end
+  end
+end

@@ -1,0 +1,1316 @@
+/* See the Tailwind configuration guide for advanced usage
+   https://tailwindcss.com/docs/configuration */
+
+@import "tailwindcss" source(none);
+@import "phoenix-colocated/load_bearing_bits/colocated.css";
+@source "../css";
+@source "../js";
+@source "../../lib/load_bearing_bits_web";
+/* Required for Tailwind to automatically pick up changes in colocated CSS files in dev */
+@source "../../_build/dev/phoenix-colocated/load_bearing_bits/*/";
+
+/* A Tailwind plugin that makes "hero-#{ICON}" classes available.
+   The heroicons installation itself is managed by your mix.exs */
+@plugin "../vendor/heroicons";
+
+/* daisyUI Tailwind Plugin. */
+@plugin "daisyui/packages/bundle/daisyui" {
+  themes: false;
+}
+
+/* ======================================================================
+   Site fonts — self-hosted variable fonts (all SIL Open Font License)
+   ====================================================================== */
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/instrument-sans-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Bricolage Grotesque', 'Instrument Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+}
+
+/* daisyUI theme plugin — site palette (inherited from Load Bearing Math; TODO(andrew) restyle).
+   Dark is "chalkboard ink": deep ink-blue with chalk text, teal + amber.
+   Light is "paper": warm off-white with ink text, deep teal + burnt amber. */
+@plugin "daisyui/packages/bundle/daisyui-theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: oklch(18% 0.022 245);
+  --color-base-200: oklch(22% 0.025 245);
+  --color-base-300: oklch(29% 0.028 245);
+  --color-base-content: oklch(95% 0.012 90);
+  --color-primary: oklch(80% 0.13 178);
+  --color-primary-content: oklch(20% 0.04 200);
+  --color-secondary: oklch(72% 0.04 245);
+  --color-secondary-content: oklch(18% 0.02 245);
+  --color-accent: oklch(82% 0.14 75);
+  --color-accent-content: oklch(22% 0.04 60);
+  --color-neutral: oklch(38% 0.03 245);
+  --color-neutral-content: oklch(95% 0.012 90);
+  --color-info: oklch(65% 0.15 230);
+  --color-info-content: oklch(97% 0.02 230);
+  --color-success: oklch(72% 0.19 145);
+  --color-success-content: oklch(98% 0.02 145);
+  --color-warning: oklch(78% 0.16 85);
+  --color-warning-content: oklch(20% 0.02 85);
+  --color-error: oklch(62% 0.24 25);
+  --color-error-content: oklch(98% 0.02 25);
+  --radius-selector: 0.375rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/packages/bundle/daisyui-theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(98.5% 0.008 85);
+  --color-base-200: oklch(95.5% 0.013 85);
+  --color-base-300: oklch(89% 0.018 85);
+  --color-base-content: oklch(25% 0.03 245);
+  --color-primary: oklch(50% 0.1 188);
+  --color-primary-content: oklch(98.5% 0.008 85);
+  --color-secondary: oklch(48% 0.04 245);
+  --color-secondary-content: oklch(98.5% 0.008 85);
+  --color-accent: oklch(60% 0.15 55);
+  --color-accent-content: oklch(98.5% 0.008 85);
+  --color-neutral: oklch(40% 0.03 245);
+  --color-neutral-content: oklch(98% 0 0);
+  --color-info: oklch(55% 0.16 230);
+  --color-info-content: oklch(98% 0.02 230);
+  --color-success: oklch(48% 0.18 150);
+  --color-success-content: oklch(98% 0.02 150);
+  --color-warning: oklch(58% 0.16 70);
+  --color-warning-content: oklch(98% 0.02 70);
+  --color-error: oklch(50% 0.22 25);
+  --color-error-content: oklch(98% 0 0);
+  --radius-selector: 0.375rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Add variants based on LiveView classes */
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+
+/* Use the data attribute for dark mode  */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Make LiveView wrapper divs transparent for layout */
+[data-phx-session], [data-phx-teleported-src] { display: contents }
+
+/* ======================================================================
+   Base Styles
+   ====================================================================== */
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+/* ======================================================================
+   Header
+   ====================================================================== */
+
+.lbb-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in oklch, var(--color-base-100) 92%, transparent);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-base-300);
+}
+
+.lbb-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lbb-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.lbb-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.lbb-brand-name {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-base-content);
+}
+
+.lbb-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.lbb-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.lbb-nav-link {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: color-mix(in oklch, var(--color-base-content) 72%, transparent);
+  text-decoration: none;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-field);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.lbb-nav-link:hover {
+  color: var(--color-base-content);
+  background: var(--color-base-200);
+}
+
+/* Error pages (404 / 500), rendered by ErrorHTML without the app layout */
+.lbb-error {
+  padding-top: clamp(2rem, 8vh, 5rem);
+}
+
+.lbb-error-code {
+  font-family: var(--font-mono);
+}
+
+.lbb-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.lbb-error-button {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-base-300);
+  color: var(--color-base-content);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+}
+
+.lbb-error-button:hover {
+  border-color: var(--color-primary);
+  background: var(--color-base-200);
+  transform: translateY(-1px);
+}
+
+.lbb-error-button--primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-content);
+}
+
+.lbb-error-button--primary:hover {
+  background: var(--color-primary);
+  filter: brightness(1.1);
+}
+
+.lbb-brand-name {
+  white-space: nowrap;
+}
+
+/* Mobile menu: hidden on desktop, replaces the nav + theme toggle on narrow screens */
+.lbb-menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-field);
+  border: 1px solid var(--color-base-300);
+  background: transparent;
+  color: var(--color-base-content);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lbb-menu-button:hover,
+.lbb-menu-button[aria-expanded="true"] {
+  background: var(--color-base-200);
+  border-color: var(--color-primary);
+}
+
+.lbb-menu-button .lbb-menu-icon-close,
+.lbb-menu-button[aria-expanded="true"] .lbb-menu-icon-open {
+  display: none;
+}
+
+.lbb-menu-button[aria-expanded="true"] .lbb-menu-icon-close {
+  display: inline-block;
+}
+
+.lbb-mobile-nav {
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 1rem 1.25rem;
+  border-top: 1px solid var(--color-base-300);
+  animation: lbb-menu-in 0.15s ease-out;
+}
+
+@keyframes lbb-menu-in {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lbb-mobile-nav { animation: none; }
+}
+
+.lbb-mobile-nav-link {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-base-content);
+  text-decoration: none;
+  padding: 0.85rem 0.5rem;
+  border-bottom: 1px solid var(--color-base-300);
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.lbb-mobile-nav-link:hover {
+  color: var(--color-primary);
+  padding-left: 0.85rem;
+}
+
+.lbb-mobile-nav-theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding: 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: color-mix(in oklch, var(--color-base-content) 72%, transparent);
+}
+
+@media (max-width: 720px) {
+  .lbb-header-inner {
+    padding: 0.75rem 1rem;
+  }
+
+  .lbb-header-right .lbb-nav,
+  .lbb-header-theme {
+    display: none;
+  }
+
+  .lbb-menu-button {
+    display: inline-flex;
+  }
+
+  /* Only on narrow screens, so a menu left open while resizing never shows on desktop */
+  .lbb-header:has(#mobile-nav-toggle[aria-expanded="true"]) .lbb-mobile-nav {
+    display: flex;
+  }
+}
+
+.lbb-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+@media (max-width: 720px) {
+  .lbb-main {
+    padding: 2rem 1rem 4rem;
+  }
+}
+
+/* ======================================================================
+   Hero / Page Intro
+   ====================================================================== */
+
+.lbb-hero {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  padding-top: 2rem;
+}
+
+.lbb-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+}
+
+.lbb-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 1.4rem + 2.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.25rem;
+}
+
+.lbb-hero-lede {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: color-mix(in oklch, var(--color-base-content) 75%, transparent);
+}
+
+.lbb-topic-index {
+  max-width: 720px;
+  margin: 2.5rem auto 0;
+  border-top: 1px solid var(--color-base-300);
+}
+
+.lbb-topic-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 1.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-base-300);
+  text-decoration: none;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.lbb-topic-entry:hover {
+  background-color: var(--color-base-200);
+  padding-left: 1.25rem;
+}
+
+.lbb-topic-entry:hover .lbb-topic-entry-arrow {
+  transform: translateX(0.2rem);
+}
+
+.lbb-topic-entry-number {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  min-width: 1.6rem;
+  color: color-mix(in oklch, var(--color-base-content) 65%, transparent);
+}
+
+.lbb-topic-entry-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.lbb-topic-entry-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lbb-topic-entry-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.lbb-topic-entry-description {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-base-content);
+}
+
+.lbb-topic-group {
+  max-width: 720px;
+  margin: 3rem auto 0;
+}
+
+.lbb-topic-group-title {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+}
+
+.lbb-topic-group .lbb-topic-index { margin-top: 0.75rem; }
+
+.lbb-topic-group-title a { text-decoration: none; }
+.lbb-topic-group-title a:hover { color: var(--color-primary); }
+
+.lbb-sources-link {
+  display: block;
+  max-width: 720px;
+  margin: 1rem auto 0;
+  text-align: right;
+  font-size: 0.8rem;
+  color: color-mix(in oklch, var(--color-base-content) 72%, transparent);
+  text-decoration: none;
+}
+
+.lbb-sources-link:hover { text-decoration: underline; }
+
+.lbb-collection-empty {
+  max-width: 720px;
+  margin: 2rem auto 0;
+  text-align: center;
+  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+}
+
+/* ======================================================================
+   Landing Page
+   ====================================================================== */
+
+.lbb-landing {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.lbb-landing-hero { padding-top: 3rem; }
+
+.lbb-landing-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.lbb-landing-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-base-300);
+}
+
+.lbb-landing-heading-title {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+}
+
+.lbb-landing-heading-tagline {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  color: color-mix(in oklch, var(--color-base-content) 75%, transparent);
+}
+
+.lbb-landing-heading-link {
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: color-mix(in oklch, var(--color-base-content) 75%, transparent);
+  transition: color 0.2s ease;
+}
+
+.lbb-landing-heading-link:hover { color: var(--color-primary); }
+
+.lbb-tag {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  color: var(--color-base-content);
+}
+
+.lbb-tag--muted { background: var(--color-base-300); }
+.lbb-tag--new { background: var(--color-primary); color: var(--color-primary-content); }
+
+/* Shared hover lift for every card-style link on the landing page */
+.lbb-featured-card,
+.lbb-recent-item,
+.lbb-collection-card,
+.lbb-point-load-card {
+  display: block;
+  text-decoration: none;
+  background: var(--color-base-200);
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.lbb-featured-card:hover,
+a.lbb-recent-item:hover,
+a.lbb-collection-card:hover,
+a.lbb-point-load-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -12px color-mix(in oklch, var(--color-primary) 45%, transparent);
+}
+
+a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem); }
+
+.lbb-featured-card {
+  padding: 2rem;
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in oklch, var(--color-primary) 16%, transparent), transparent 60%),
+    var(--color-base-200);
+}
+
+.lbb-featured-meta,
+.lbb-recent-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+}
+
+.lbb-featured-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0.75rem 0 0.5rem;
+}
+
+.lbb-featured-summary {
+  max-width: 60ch;
+  line-height: 1.7;
+}
+
+.lbb-recent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lbb-recent-item { padding: 1.1rem 1.25rem; }
+
+.lbb-recent-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0.4rem 0 0.25rem;
+}
+
+.lbb-recent-summary,
+.lbb-collection-description,
+.lbb-point-load-summary {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: color-mix(in oklch, var(--color-base-content) 85%, transparent);
+}
+
+.lbb-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+}
+
+.lbb-collection-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+}
+
+.lbb-collection-name {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.lbb-collection-count {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+}
+
+.lbb-point-load-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 1fr);
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* overflow-x: auto clips vertically too, so the card hover (2px lift + shadow) was cut off.
+     Pad the scroll box enough to hold it and pull it back with negative margins so nothing shifts. */
+  padding: 0.5rem 0.75rem 1rem;
+  margin: -0.5rem -0.75rem -0.75rem;
+  scroll-padding-inline: 0.75rem;
+}
+
+.lbb-point-load-card {
+  scroll-snap-align: start;
+  padding: 1.25rem;
+}
+
+/* Dev-only reminder where an empty landing section is hidden on the live site */
+.lbb-dev-note {
+  padding: 0.9rem 1.1rem;
+  border: 1px dashed var(--color-warning);
+  border-radius: var(--radius-box);
+  font-size: 0.85rem;
+  color: color-mix(in oklch, var(--color-base-content) 80%, transparent);
+}
+
+.lbb-foundation-step {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.lbb-point-load-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.lbb-site-footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  border-top: 1px solid var(--color-base-300);
+}
+
+.lbb-site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  font-size: 0.9rem;
+}
+
+.lbb-site-footer a,
+.lbb-site-footer button {
+  color: color-mix(in oklch, var(--color-base-content) 75%, transparent);
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.lbb-site-footer a:hover,
+.lbb-site-footer button:hover { color: var(--color-primary); }
+
+/* Flash toasts open just below the sticky header and above it in the stacking order;
+   at daisyUI's defaults (top, z-50) they were tucked underneath it with only a sliver showing. */
+#flash-group .toast {
+  top: 4.75rem;
+  z-index: 110;
+}
+
+/* Quiet pointer to tutoring at the end of a topic's last page (Layouts.topic_end_note) */
+
+/* ======================================================================
+   About Page
+   ====================================================================== */
+
+.lbb-about {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.lbb-about-hero { max-width: none; }
+
+.lbb-about-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.lbb-about-section h2 {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--color-base-300);
+}
+
+.lbb-about-section a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lbb-work-areas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.lbb-work-areas li {
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.lbb-work-areas li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+
+/* ======================================================================
+   Services Page
+   ====================================================================== */
+
+@media (max-width: 640px) {
+  .lbb-landing { gap: 3rem; }
+  .lbb-featured-card { padding: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lbb-featured-card,
+  .lbb-recent-item,
+  .lbb-collection-card,
+  .lbb-point-load-card { transition: none; }
+  a.lbb-featured-card:hover,
+  a.lbb-recent-item:hover,
+  a.lbb-collection-card:hover,
+  a.lbb-point-load-card:hover { transform: none; }
+}
+
+/* ======================================================================
+   Content Card — generic bordered block for lesson content
+   ====================================================================== */
+
+.lbb-card {
+  padding: 1.5rem;
+  background: var(--color-base-200);
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+}
+
+/* ======================================================================
+   Lesson Layout — storybook-style sidebar + reading column
+   ====================================================================== */
+
+.lbb-lesson {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .lbb-lesson {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lbb-toc {
+  position: sticky;
+  top: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  border-left: 1px solid var(--color-base-300);
+  padding-left: 1rem;
+}
+
+@media (max-width: 860px) {
+  .lbb-toc {
+    position: static;
+    border-left: none;
+    border-bottom: 1px solid var(--color-base-300);
+    padding-left: 0;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1rem;
+  }
+}
+
+/* Type badges (Layouts.type_badge): filled, one tint per kind. Subject tags below are outlined. */
+.lbb-type-badge--series { background: color-mix(in oklch, var(--color-primary) 18%, transparent); }
+.lbb-type-badge--foundation { background: color-mix(in oklch, var(--color-secondary) 28%, transparent); }
+.lbb-type-badge--point_load { background: color-mix(in oklch, var(--color-accent) 24%, transparent); }
+
+.lbb-topic-entry-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.lbb-topic-entry-badges .lbb-tags--labels { margin-top: 0; }
+
+.lbb-toc-type {
+  align-self: flex-start;
+  margin: -0.25rem 0 0.5rem;
+}
+
+/* Subject tags (Layouts.tag_links / tag_labels) */
+.lbb-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.lbb-tags--labels { margin-top: 0.6rem; }
+
+.lbb-tag-chip {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-base-300);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: color-mix(in oklch, var(--color-base-content) 80%, transparent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.lbb-tag-chip {
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+a.lbb-tag-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.lbb-subject-browse {
+  max-width: 720px;
+  margin: 2rem auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+
+.lbb-subject-browse-label {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+}
+
+/* Browse controls under the Topics / Articles hero: a segmented control for the topic kind,
+   with the subject chips centered beneath it. */
+.lbb-browse {
+  max-width: 720px;
+  margin: 2rem auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.lbb-kind-switcher {
+  display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.25rem;
+  gap: 0.15rem;
+  border: 1px solid var(--color-base-300);
+  border-radius: 999px;
+  background: var(--color-base-200);
+}
+
+.lbb-kind-switcher-item {
+  flex: none;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.lbb-kind-switcher-item:hover { color: var(--color-base-content); }
+
+.lbb-kind-switcher-item.is-active {
+  background: var(--color-primary);
+  color: var(--color-primary-content);
+}
+
+.lbb-browse-subjects .lbb-tags { justify-content: center; }
+
+.lbb-toc-tags {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--color-base-300);
+}
+
+.lbb-toc-prereqs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--color-base-300);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.lbb-toc-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+  margin-bottom: 0.5rem;
+}
+
+.lbb-toc-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+  transition: color 0.2s ease;
+}
+
+.lbb-toc-item:hover {
+  color: var(--color-base-content);
+}
+
+.lbb-toc-number {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  min-width: 1.2rem;
+  color: color-mix(in oklch, var(--color-base-content) 65%, transparent);
+}
+
+.lbb-toc-item--active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.lbb-toc-item--active .lbb-toc-number {
+  color: var(--color-primary);
+}
+
+.lbb-toc-item--upcoming {
+  cursor: default;
+}
+
+.lbb-toc-item--upcoming:hover {
+  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+}
+
+.lbb-toc-tag {
+  margin-left: auto;
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: color-mix(in oklch, var(--color-base-content) 65%, transparent);
+}
+
+/* Prose column */
+.lbb-prose h1 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.lbb-prose h2 {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: 2.5rem;
+  margin-bottom: 0.85rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-base-300);
+}
+
+.lbb-prose h2:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.lbb-prose p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: color-mix(in oklch, var(--color-base-content) 85%, transparent);
+  margin-bottom: 1rem;
+}
+
+.lbb-prose ul {
+  margin: 1rem 0 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  list-style: disc;
+}
+
+.lbb-prose li {
+  line-height: 1.6;
+  color: color-mix(in oklch, var(--color-base-content) 85%, transparent);
+}
+
+.lbb-lesson-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-base-300);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lbb-lesson-footer-next {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  text-align: right;
+}
+
+.lbb-lesson-footer-label {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: color-mix(in oklch, var(--color-base-content) 65%, transparent);
+}
+
+.lbb-lesson-footer-title {
+  font-size: 0.95rem;
+  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+}
+
+/* ======================================================================
+   Interactive Demo — inline algorithm playground
+   ====================================================================== */
+
+.lbb-demo {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: var(--color-base-200);
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+}
+
+.lbb-demo h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+}
+
+.lbb-demo-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.lbb-demo-form > * {
+  flex: 1 1 10rem;
+}
+
+.lbb-demo-error {
+  margin-top: 1rem;
+  color: var(--color-error);
+}
+
+.lbb-demo-result {
+  margin-top: 1rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--color-primary);
+}
+
+.lbb-code-block {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  background: var(--color-base-300);
+  border-radius: var(--radius-field);
+  overflow-x: auto;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+/* ======================================================================
+   Math Reveal — "Check My Math" toggle + overlay
+   ====================================================================== */
+
+.lbb-math-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.5rem 0 1.25rem;
+  padding: 0.45rem 0.9rem;
+  background: transparent;
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-field);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lbb-math-toggle:hover {
+  background: var(--color-base-200);
+  border-color: var(--color-primary);
+}
+
+.lbb-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.lbb-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: oklch(0% 0 0 / 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.lbb-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--color-base-100);
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+  padding: 2rem;
+  box-shadow: 0 20px 50px -12px oklch(0% 0 0 / 0.4);
+}
+
+.lbb-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-base-200);
+  border: 1px solid var(--color-base-300);
+  border-radius: 999px;
+  color: var(--color-base-content);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lbb-modal-close:hover {
+  background: var(--color-base-300);
+  border-color: var(--color-primary);
+}
+
+.lbb-modal-body {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: color-mix(in oklch, var(--color-base-content) 85%, transparent);
+}
+
+.lbb-modal-body :is(h1, h2, h3) {
+  margin-bottom: 0.75rem;
+}
+
+.lbb-modal-body :is(p, ul, ol) {
+  margin-bottom: 1rem;
+}
+

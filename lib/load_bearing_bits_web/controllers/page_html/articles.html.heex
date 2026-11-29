@@ -1,0 +1,51 @@
+<Layouts.app flash={@flash}>
+  <div id="articles-page" class="lbb-hero">
+    <p class="lbb-eyebrow">Type</p>
+
+    <h1 class="lbb-hero-title">Articles</h1>
+
+    <p class="lbb-hero-lede">
+      Placeholder: TODO(andrew) Articles page lede.
+    </p>
+  </div>
+
+  <div class="lbb-browse">
+    <Layouts.kind_switcher kinds={@kinds} active={:series} />
+    <nav
+      :if={@tags != []}
+      id="browse-by-subject"
+      class="lbb-browse-subjects"
+      aria-label="Browse by subject"
+    >
+      <Layouts.tag_links tags={@tags} />
+    </nav>
+  </div>
+
+  <section
+    :for={{collection, topics} <- @groups}
+    id={"articles-#{collection.slug}"}
+    class="lbb-topic-group"
+    aria-labelledby={"articles-#{collection.slug}-heading"}
+  >
+    <h2 id={"articles-#{collection.slug}-heading"} class="lbb-topic-group-title">
+      <.link navigate={collection_path(collection)}>{collection.name}</.link>
+    </h2>
+
+    <div class="lbb-topic-index">
+      <.topic_entry :for={{topic, n} <- Enum.with_index(topics, 1)} topic={topic} number={n} />
+    </div>
+  </section>
+
+  <section :if={@ungrouped != []} id="articles-reference" class="lbb-topic-group">
+    <h2 class="lbb-topic-group-title">Reference</h2>
+
+    <div class="lbb-topic-index">
+      <.topic_entry :for={{topic, n} <- Enum.with_index(@ungrouped, 1)} topic={topic} number={n} />
+    </div>
+  </section>
+
+  <p :if={@groups == [] and @ungrouped == []} id="articles-empty" class="lbb-collection-empty">
+    Nothing here yet. Coming soon.
+  </p>
+  <.link navigate={~p"/topics"} class="lbb-sources-link">All topics</.link>
+</Layouts.app>
