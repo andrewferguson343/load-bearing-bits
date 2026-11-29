@@ -8,6 +8,10 @@ import Config
 config :load_bearing_bits, LoadBearingBitsWeb.Endpoint,
   cache_static_manifest: "priv/static/cache_manifest.json"
 
+# Railway's proxy sits in front of the app, so the visitor's IP comes from
+# X-Forwarded-For (see LoadBearingBitsWeb.ClientIP).
+config :load_bearing_bits, trust_x_forwarded_for: true
+
 # Force using SSL in production. This also sets the "strict-security-transport" header,
 # known as HSTS. If you have a health check endpoint, you may want to exclude it below.
 # Note `:force_ssl` is required to be set at compile-time.

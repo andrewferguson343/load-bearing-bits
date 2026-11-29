@@ -73,5 +73,8 @@ config :phoenix_live_view,
   # Enable helpful, but potentially expensive runtime checks
   enable_expensive_runtime_checks: true
 
+# Basic auth for the private /work-inquiries page (prod reads ADMIN_USERNAME/ADMIN_PASSWORD).
+config :load_bearing_bits, :admin_basic_auth, username: "admin", password: "admin"
+
 # Disable swoosh api client as it is only required for production adapters.
 config :swoosh, :api_client, false

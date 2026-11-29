@@ -103,4 +103,30 @@ defmodule LoadBearingBitsWeb.SEO do
     }
     |> Jason.encode!(escape: :html_safe)
   end
+
+  @doc "JSON-LD for the About page: the person behind the site."
+  # Copied from Load Bearing Math with the site name swapped.
+  # TODO(andrew) The description and knowsAbout list are LBM's math-focused ones; adjust for Bits.
+  def person_json_ld do
+    %{
+      "@context" => "https://schema.org",
+      "@type" => "Person",
+      "name" => @author,
+      "url" => url("/about"),
+      "description" =>
+        "Software engineer with a systems focus who writes Load Bearing Bits and teaches math and computer science.",
+      "knowsAbout" => [
+        "Mathematics",
+        "Computer science",
+        "Linear algebra",
+        "Calculus",
+        "Differential equations",
+        "Probability",
+        "Optimization",
+        "Queueing theory",
+        "Systems engineering"
+      ]
+    }
+    |> Jason.encode!(escape: :html_safe)
+  end
 end

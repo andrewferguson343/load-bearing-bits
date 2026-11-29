@@ -1314,3 +1314,63 @@ a.lbb-tag-chip:hover {
   margin-bottom: 1rem;
 }
 
+
+/* ======================================================================
+   Work with me — inquiry form (ported from Load Bearing Math)
+   ====================================================================== */
+
+/* Spam honeypot: off-screen rather than display:none,
+   since some bots skip fields they can tell are hidden. */
+.lbb-honeypot {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.lbb-about-personal {
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-box);
+  background: color-mix(in oklch, var(--color-primary) 8%, var(--color-base-100));
+  color: color-mix(in srgb, var(--color-base-content) 85%, transparent);
+}
+
+.lbb-inquiry {
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: var(--radius-box);
+  background: color-mix(in oklch, var(--color-primary) 8%, var(--color-base-100));
+  scroll-margin-top: 6rem;
+}
+
+.lbb-inquiry-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.lbb-inquiry-form .fieldset { width: 100%; }
+.lbb-inquiry-form .input,
+.lbb-inquiry-form .select,
+.lbb-inquiry-form .textarea { width: 100%; }
+
+.lbb-inquiry-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 0 1rem;
+}
+
+.lbb-inquiry-privacy {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--color-base-content) 70%, transparent);
+}
+
+@media (max-width: 640px) {
+  .lbb-inquiry { padding: 1.25rem; }
+}

@@ -103,6 +103,7 @@ defmodule LoadBearingBitsWeb.Layouts do
     <footer id="site-footer" class="lbb-site-footer">
       <nav aria-label="Footer">
         <.link navigate={~p"/about"} id="footer-about">About</.link>
+        <.link navigate={~p"/work-with-me"} id="footer-work">Work with me</.link>
         <.link navigate={~p"/topics"} id="footer-topics">All topics</.link>
         <.link navigate={~p"/sources"} id="footer-sources">Sources cited</.link>
       </nav>

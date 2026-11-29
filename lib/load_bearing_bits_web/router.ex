@@ -14,6 +14,10 @@ defmodule LoadBearingBitsWeb.Router do
     plug :put_canonical_path
   end
 
+  pipeline :admin do
+    plug :admin_basic_auth
+  end
+
   # Deploy health check for Railway (see HealthController and railway.json).
   scope "/", LoadBearingBitsWeb do
     get "/health", HealthController, :show
@@ -25,11 +29,21 @@ defmodule LoadBearingBitsWeb.Router do
     get "/sitemap.xml", SitemapController, :sitemap
   end
 
+  # Private: read submitted work inquiries. Credentials come from
+  # ADMIN_USERNAME / ADMIN_PASSWORD (see config/runtime.exs); without them it 404s.
+  scope "/", LoadBearingBitsWeb do
+    pipe_through [:browser, :admin]
+
+    get "/work-inquiries", WorkController, :index
+  end
+
   scope "/", LoadBearingBitsWeb do
     pipe_through :browser
 
     get "/", PageController, :home
     get "/about", PageController, :about
+    get "/work-with-me", WorkController, :show
+    post "/work-with-me", WorkController, :create
     get "/topics", PageController, :topics
     get "/articles", PageController, :articles
     get "/collections/:slug", PageController, :collection
@@ -65,6 +79,19 @@ defmodule LoadBearingBitsWeb.Router do
       pipe_through :browser
 
       get "/errors/:status", ErrorPreviewController, :show
+    end
+  end
+
+  defp admin_basic_auth(conn, _opts) do
+    case Application.get_env(:load_bearing_bits, :admin_basic_auth) do
+      [username: username, password: password]
+      when is_binary(username) and username != "" and is_binary(password) and password != "" ->
+        Plug.BasicAuth.basic_auth(conn, username: username, password: password)
+
+      _not_configured ->
+        conn
+        |> send_resp(404, "Not Found")
+        |> halt()
     end
   end
 end
