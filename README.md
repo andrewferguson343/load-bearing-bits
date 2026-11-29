@@ -51,7 +51,7 @@ topic and repoint the tests.
 
 Name, home title, default description and author live in `lib/load_bearing_bits_web/seo.ex`.
 The production domain is the `PHX_HOST` default in `config/runtime.exs`. The share card and
-favicons are still Load Bearing Math's: restyle `assets/og/og-image.html` and
+favicons use the site palette but still carry Load Bearing Math's I-beam mark: restyle `assets/og/og-image.html` and
 `assets/og/icon.html`, then regenerate them with `assets/og/build-icons.ps1`.
 
 ## Getting it running

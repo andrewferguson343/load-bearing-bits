@@ -31,13 +31,13 @@
 
       /* Palette mirrors the dark theme in assets/css/app.css */
       :root {
-        --ink: #141d2b;
-        --ink-2: #1b2638;
-        --chalk: #f3efe6;
-        --chalk-dim: #a9b2c0;
-        --teal: #3fd1bd;
-        --amber: #f0b44c;
-        --grid: rgba(243, 239, 230, 0.06);
+        --ink: #11111b;
+        --ink-2: #1e1e2e;
+        --chalk: #cdd6f4;
+        --chalk-dim: #a6adc8;
+        --primary: #cba6f7;
+        --accent: #fab387;
+        --grid: rgba(205, 214, 244, 0.06);
       }
 
       * { margin: 0; box-sizing: border-box; }
@@ -52,7 +52,7 @@
         background:
           linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 40px 40px,
           linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 40px 40px,
-          radial-gradient(ellipse at 85% 20%, rgba(63, 209, 189, 0.14), transparent 55%),
+          radial-gradient(ellipse at 85% 20%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 55%),
           var(--ink);
         color: var(--chalk);
         font-family: "Instrument Sans", sans-serif;
@@ -75,7 +75,7 @@
         font-size: 22px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: var(--teal);
+        color: var(--primary);
       }
 
       h1 {
@@ -86,7 +86,7 @@
         letter-spacing: -0.02em;
       }
 
-      h1 .accent { color: var(--amber); }
+      h1 .accent { color: var(--accent); }
 
       .lede {
         margin-top: 28px;
@@ -114,7 +114,7 @@
         top: 66px;
         font-family: "JetBrains Mono", monospace;
         font-size: 22px;
-        color: rgba(240, 180, 76, 0.5);
+        color: color-mix(in srgb, var(--accent) 50%, transparent);
         text-align: right;
         line-height: 1.6;
       }
@@ -123,12 +123,12 @@
   <body>
     <div class="top">
       <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#1b2638" />
-        <path d="M32 7v10" stroke="#f0b44c" stroke-width="6" stroke-linecap="round" />
-        <path d="M24 14l8 8 8-8" fill="none" stroke="#f0b44c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="13" y="26" width="38" height="7" rx="2" fill="#3fd1bd" />
-        <rect x="28" y="31" width="8" height="18" fill="#3fd1bd" />
-        <rect x="13" y="47" width="38" height="7" rx="2" fill="#3fd1bd" />
+        <rect width="64" height="64" rx="14" fill="#1e1e2e" />
+        <path d="M32 7v10" stroke="#fab387" stroke-width="6" stroke-linecap="round" />
+        <path d="M24 14l8 8 8-8" fill="none" stroke="#fab387" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="13" y="26" width="38" height="7" rx="2" fill="#cba6f7" />
+        <rect x="28" y="31" width="8" height="18" fill="#cba6f7" />
+        <rect x="13" y="47" width="38" height="7" rx="2" fill="#cba6f7" />
       </svg>
       <span class="eyebrow">TODO(andrew) eyebrow</span>
     </div>

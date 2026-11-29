@@ -442,7 +442,7 @@ defmodule LoadBearingBitsWeb.Layouts do
 
     ~H"""
     <meta name="description" content={@description} /> <meta name="author" content={SEO.author()} />
-    <meta name="theme-color" content="#14a394" />
+    <meta name="theme-color" content="#8839ef" />
     <link :if={@canonical_url} rel="canonical" href={@canonical_url} />
     <meta property="og:site_name" content={SEO.site_name()} />
     <meta property="og:type" content={if(@seo_lesson, do: "article", else: "website")} />
