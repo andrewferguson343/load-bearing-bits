@@ -52,34 +52,34 @@
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
 }
 
-/* daisyUI theme plugin — site palette (inherited from Load Bearing Math; TODO(andrew) restyle).
-   Dark is "chalkboard ink": deep ink-blue with chalk text, teal + amber.
-   Light is "paper": warm off-white with ink text, deep teal + burnt amber. */
+/* daisyUI theme plugin — site palette: Catppuccin (https://catppuccin.com/palette).
+   Dark is Mocha on crust: page is crust, cards are Mocha base, surface2 borders (more contrast).
+   Light is Latte: Catppuccin's own light flavor, same roles with the deeper Latte hues. */
 @plugin "daisyui/packages/bundle/daisyui-theme" {
   name: "dark";
   default: false;
   prefersdark: true;
   color-scheme: "dark";
-  --color-base-100: oklch(18% 0.022 245);
-  --color-base-200: oklch(22% 0.025 245);
-  --color-base-300: oklch(29% 0.028 245);
-  --color-base-content: oklch(95% 0.012 90);
-  --color-primary: oklch(80% 0.13 178);
-  --color-primary-content: oklch(20% 0.04 200);
-  --color-secondary: oklch(72% 0.04 245);
-  --color-secondary-content: oklch(18% 0.02 245);
-  --color-accent: oklch(82% 0.14 75);
-  --color-accent-content: oklch(22% 0.04 60);
-  --color-neutral: oklch(38% 0.03 245);
-  --color-neutral-content: oklch(95% 0.012 90);
-  --color-info: oklch(65% 0.15 230);
-  --color-info-content: oklch(97% 0.02 230);
-  --color-success: oklch(72% 0.19 145);
-  --color-success-content: oklch(98% 0.02 145);
-  --color-warning: oklch(78% 0.16 85);
-  --color-warning-content: oklch(20% 0.02 85);
-  --color-error: oklch(62% 0.24 25);
-  --color-error-content: oklch(98% 0.02 25);
+  --color-base-100: #11111b;
+  --color-base-200: #1e1e2e;
+  --color-base-300: #585b70;
+  --color-base-content: #e6eaf8;
+  --color-primary: #cba6f7;
+  --color-primary-content: #11111b;
+  --color-secondary: #b4befe;
+  --color-secondary-content: #11111b;
+  --color-accent: #fab387;
+  --color-accent-content: #11111b;
+  --color-neutral: #585b70;
+  --color-neutral-content: #cdd6f4;
+  --color-info: #74c7ec;
+  --color-info-content: #11111b;
+  --color-success: #a6e3a1;
+  --color-success-content: #11111b;
+  --color-warning: #f9e2af;
+  --color-warning-content: #11111b;
+  --color-error: #f38ba8;
+  --color-error-content: #11111b;
   --radius-selector: 0.375rem;
   --radius-field: 0.375rem;
   --radius-box: 0.5rem;
@@ -95,26 +95,26 @@
   default: true;
   prefersdark: false;
   color-scheme: "light";
-  --color-base-100: oklch(98.5% 0.008 85);
-  --color-base-200: oklch(95.5% 0.013 85);
-  --color-base-300: oklch(89% 0.018 85);
-  --color-base-content: oklch(25% 0.03 245);
-  --color-primary: oklch(50% 0.1 188);
-  --color-primary-content: oklch(98.5% 0.008 85);
-  --color-secondary: oklch(48% 0.04 245);
-  --color-secondary-content: oklch(98.5% 0.008 85);
-  --color-accent: oklch(60% 0.15 55);
-  --color-accent-content: oklch(98.5% 0.008 85);
-  --color-neutral: oklch(40% 0.03 245);
-  --color-neutral-content: oklch(98% 0 0);
-  --color-info: oklch(55% 0.16 230);
-  --color-info-content: oklch(98% 0.02 230);
-  --color-success: oklch(48% 0.18 150);
-  --color-success-content: oklch(98% 0.02 150);
-  --color-warning: oklch(58% 0.16 70);
-  --color-warning-content: oklch(98% 0.02 70);
-  --color-error: oklch(50% 0.22 25);
-  --color-error-content: oklch(98% 0 0);
+  --color-base-100: #eff1f5;
+  --color-base-200: #dce0e8;
+  --color-base-300: #bcc0cc;
+  --color-base-content: #3c3f58;
+  --color-primary: #8839ef;
+  --color-primary-content: #eff1f5;
+  --color-secondary: #7287fd;
+  --color-secondary-content: #eff1f5;
+  --color-accent: #fe640b;
+  --color-accent-content: #eff1f5;
+  --color-neutral: #5c5f77;
+  --color-neutral-content: #eff1f5;
+  --color-info: #209fb5;
+  --color-info-content: #eff1f5;
+  --color-success: #40a02b;
+  --color-success-content: #eff1f5;
+  --color-warning: #df8e1d;
+  --color-warning-content: #4c4f69;
+  --color-error: #d20f39;
+  --color-error-content: #eff1f5;
   --radius-selector: 0.375rem;
   --radius-field: 0.375rem;
   --radius-box: 0.5rem;
