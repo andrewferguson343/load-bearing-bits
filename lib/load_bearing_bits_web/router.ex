@@ -56,6 +56,72 @@ defmodule LoadBearingBitsWeb.Router do
       live "/example", ExampleLive
       live "/example-part-one", ExamplePartOneLive
     end
+
+    live_session :huffman_coding, on_mount: {LoadBearingBitsWeb.TopicAuth, :huffman_coding} do
+      live "/huffman-coding", HuffmanCodingLive
+      live "/huffman-coding-entropy", HuffmanCodingEntropyLive
+      live "/huffman-coding-greedy-choice", HuffmanCodingGreedyChoiceLive
+      live "/huffman-coding-building-the-tree", HuffmanCodingBuildingTheTreeLive
+      live "/huffman-coding-bits-on-disk", HuffmanCodingBitsOnDiskLive
+      live "/huffman-coding-round-trip", HuffmanCodingRoundTripLive
+    end
+
+    live_session :heaps, on_mount: {LoadBearingBitsWeb.TopicAuth, :heaps} do
+      live "/heaps", HeapsLive
+      live "/heaps-tree-in-an-array", HeapsTreeInAnArrayLive
+      live "/heaps-heapsort", HeapsHeapsortLive
+      live "/heaps-prims-algorithm", HeapsPrimsAlgorithmLive
+      live "/heaps-searching", HeapsSearchingLive
+    end
+
+    live_session :balanced_trees, on_mount: {LoadBearingBitsWeb.TopicAuth, :balanced_trees} do
+      live "/balanced-trees", BalancedTreesLive
+      live "/balanced-trees-how-bsts-rot", BalancedTreesHowBstsRotLive
+      live "/balanced-trees-rotations", BalancedTreesRotationsLive
+      live "/balanced-trees-height-bound", BalancedTreesHeightBoundLive
+      live "/balanced-trees-avl-vs-red-black", BalancedTreesAvlVsRedBlackLive
+    end
+
+    live_session :asymptotic_notation,
+      on_mount: {LoadBearingBitsWeb.TopicAuth, :asymptotic_notation} do
+      live "/asymptotic-notation", AsymptoticNotationLive
+    end
+
+    live_session :loop_invariants, on_mount: {LoadBearingBitsWeb.TopicAuth, :loop_invariants} do
+      live "/loop-invariants", LoopInvariantsLive
+    end
+
+    live_session :recurrences, on_mount: {LoadBearingBitsWeb.TopicAuth, :recurrences} do
+      live "/recurrences", RecurrencesLive
+    end
+
+    live_session :depth_first_search,
+      on_mount: {LoadBearingBitsWeb.TopicAuth, :depth_first_search} do
+      live "/depth-first-search", DepthFirstSearchLive
+    end
+
+    live_session :heapify_is_linear,
+      on_mount: {LoadBearingBitsWeb.TopicAuth, :heapify_is_linear} do
+      live "/heapify-is-linear", HeapifyIsLinearLive
+    end
+
+    live_session :dna_query_length, on_mount: {LoadBearingBitsWeb.TopicAuth, :dna_query_length} do
+      live "/dna-query-length", DnaQueryLengthLive
+    end
+
+    live_session :quicksort_worst_case,
+      on_mount: {LoadBearingBitsWeb.TopicAuth, :quicksort_worst_case} do
+      live "/quicksort-worst-case", QuicksortWorstCaseLive
+    end
+
+    live_session :benchmarking, on_mount: {LoadBearingBitsWeb.TopicAuth, :benchmarking} do
+      live "/benchmarking", BenchmarkingLive
+    end
+
+    live_session :linked_list_insertion_sort,
+      on_mount: {LoadBearingBitsWeb.TopicAuth, :linked_list_insertion_sort} do
+      live "/linked-list-insertion-sort", LinkedListInsertionSortLive
+    end
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
