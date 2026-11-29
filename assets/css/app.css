@@ -159,7 +159,7 @@ h1, h2, h3 {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: color-mix(in oklch, var(--color-base-100) 92%, transparent);
+  background: color-mix(in srgb, var(--color-base-100) 92%, transparent);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--color-base-300);
 }
@@ -212,7 +212,7 @@ h1, h2, h3 {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: color-mix(in oklch, var(--color-base-content) 72%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 72%, transparent);
   text-decoration: none;
   padding: 0.5rem 0.85rem;
   border-radius: var(--radius-field);
@@ -351,7 +351,7 @@ h1, h2, h3 {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: color-mix(in oklch, var(--color-base-content) 72%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 72%, transparent);
 }
 
 @media (max-width: 720px) {
@@ -417,7 +417,7 @@ h1, h2, h3 {
 .lbb-hero-lede {
   font-size: 1.05rem;
   line-height: 1.7;
-  color: color-mix(in oklch, var(--color-base-content) 75%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 75%, transparent);
 }
 
 .lbb-topic-index {
@@ -450,7 +450,7 @@ h1, h2, h3 {
   font-size: 1rem;
   font-weight: 600;
   min-width: 1.6rem;
-  color: color-mix(in oklch, var(--color-base-content) 65%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 65%, transparent);
 }
 
 .lbb-topic-entry-body {
@@ -504,7 +504,7 @@ h1, h2, h3 {
   margin: 1rem auto 0;
   text-align: right;
   font-size: 0.8rem;
-  color: color-mix(in oklch, var(--color-base-content) 72%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 72%, transparent);
   text-decoration: none;
 }
 
@@ -514,7 +514,7 @@ h1, h2, h3 {
   max-width: 720px;
   margin: 2rem auto 0;
   text-align: center;
-  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 70%, transparent);
 }
 
 /* ======================================================================
@@ -561,13 +561,13 @@ h1, h2, h3 {
 .lbb-landing-heading-tagline {
   margin-top: 0.25rem;
   font-size: 0.95rem;
-  color: color-mix(in oklch, var(--color-base-content) 75%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 75%, transparent);
 }
 
 .lbb-landing-heading-link {
   font-size: 0.85rem;
   text-decoration: none;
-  color: color-mix(in oklch, var(--color-base-content) 75%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 75%, transparent);
   transition: color 0.2s ease;
 }
 
@@ -581,7 +581,7 @@ h1, h2, h3 {
   letter-spacing: 0.08em;
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
-  background: color-mix(in oklch, var(--color-primary) 18%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 18%, transparent);
   color: var(--color-base-content);
 }
 
@@ -607,7 +607,7 @@ a.lbb-collection-card:hover,
 a.lbb-point-load-card:hover {
   border-color: var(--color-primary);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px -12px color-mix(in oklch, var(--color-primary) 45%, transparent);
+  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--color-primary) 45%, transparent);
 }
 
 a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem); }
@@ -615,7 +615,7 @@ a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem
 .lbb-featured-card {
   padding: 2rem;
   background:
-    radial-gradient(circle at 100% 0%, color-mix(in oklch, var(--color-primary) 16%, transparent), transparent 60%),
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 60%),
     var(--color-base-200);
 }
 
@@ -626,7 +626,7 @@ a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem
   align-items: center;
   gap: 0.6rem;
   font-size: 0.8rem;
-  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 70%, transparent);
 }
 
 .lbb-featured-title {
@@ -665,7 +665,7 @@ a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem
 .lbb-point-load-summary {
   font-size: 0.9rem;
   line-height: 1.6;
-  color: color-mix(in oklch, var(--color-base-content) 85%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 85%, transparent);
 }
 
 .lbb-collection-grid {
@@ -693,7 +693,7 @@ a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem
   padding-top: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 70%, transparent);
 }
 
 .lbb-point-load-strip {
@@ -721,7 +721,7 @@ a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem
   border: 1px dashed var(--color-warning);
   border-radius: var(--radius-box);
   font-size: 0.85rem;
-  color: color-mix(in oklch, var(--color-base-content) 80%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 80%, transparent);
 }
 
 .lbb-foundation-step {
@@ -757,7 +757,7 @@ a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem
 
 .lbb-site-footer a,
 .lbb-site-footer button {
-  color: color-mix(in oklch, var(--color-base-content) 75%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 75%, transparent);
   text-decoration: none;
   background: none;
   border: none;
@@ -911,9 +911,9 @@ a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem
 }
 
 /* Type badges (Layouts.type_badge): filled, one tint per kind. Subject tags below are outlined. */
-.lbb-type-badge--series { background: color-mix(in oklch, var(--color-primary) 18%, transparent); }
-.lbb-type-badge--foundation { background: color-mix(in oklch, var(--color-secondary) 28%, transparent); }
-.lbb-type-badge--point_load { background: color-mix(in oklch, var(--color-accent) 24%, transparent); }
+.lbb-type-badge--series { background: color-mix(in srgb, var(--color-primary) 18%, transparent); }
+.lbb-type-badge--foundation { background: color-mix(in srgb, var(--color-secondary) 28%, transparent); }
+.lbb-type-badge--point_load { background: color-mix(in srgb, var(--color-accent) 24%, transparent); }
 
 .lbb-topic-entry-badges {
   display: flex;
@@ -949,7 +949,7 @@ a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem
   border: 1px solid var(--color-base-300);
   font-size: 0.72rem;
   font-weight: 600;
-  color: color-mix(in oklch, var(--color-base-content) 80%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 80%, transparent);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -977,7 +977,7 @@ a.lbb-tag-chip:hover {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 70%, transparent);
 }
 
 /* Browse controls under the Topics / Articles hero: a segmented control for the topic kind,
@@ -1011,7 +1011,7 @@ a.lbb-tag-chip:hover {
   font-weight: 600;
   white-space: nowrap;
   text-decoration: none;
-  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 70%, transparent);
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -1044,7 +1044,7 @@ a.lbb-tag-chip:hover {
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 70%, transparent);
   margin-bottom: 0.5rem;
 }
 
@@ -1055,7 +1055,7 @@ a.lbb-tag-chip:hover {
   padding: 0.4rem 0;
   font-size: 0.85rem;
   text-decoration: none;
-  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 70%, transparent);
   transition: color 0.2s ease;
 }
 
@@ -1067,7 +1067,7 @@ a.lbb-tag-chip:hover {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   min-width: 1.2rem;
-  color: color-mix(in oklch, var(--color-base-content) 65%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 65%, transparent);
 }
 
 .lbb-toc-item--active {
@@ -1084,7 +1084,7 @@ a.lbb-tag-chip:hover {
 }
 
 .lbb-toc-item--upcoming:hover {
-  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 70%, transparent);
 }
 
 .lbb-toc-tag {
@@ -1093,7 +1093,7 @@ a.lbb-tag-chip:hover {
   font-size: 0.6rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: color-mix(in oklch, var(--color-base-content) 65%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 65%, transparent);
 }
 
 /* Prose column */
@@ -1121,7 +1121,7 @@ a.lbb-tag-chip:hover {
 .lbb-prose p {
   font-size: 1rem;
   line-height: 1.75;
-  color: color-mix(in oklch, var(--color-base-content) 85%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 85%, transparent);
   margin-bottom: 1rem;
 }
 
@@ -1135,7 +1135,7 @@ a.lbb-tag-chip:hover {
 
 .lbb-prose li {
   line-height: 1.6;
-  color: color-mix(in oklch, var(--color-base-content) 85%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 85%, transparent);
 }
 
 .lbb-lesson-footer {
@@ -1159,12 +1159,12 @@ a.lbb-tag-chip:hover {
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: color-mix(in oklch, var(--color-base-content) 65%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 65%, transparent);
 }
 
 .lbb-lesson-footer-title {
   font-size: 0.95rem;
-  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 70%, transparent);
 }
 
 /* ======================================================================
@@ -1303,7 +1303,7 @@ a.lbb-tag-chip:hover {
 .lbb-modal-body {
   font-size: 0.95rem;
   line-height: 1.7;
-  color: color-mix(in oklch, var(--color-base-content) 85%, transparent);
+  color: color-mix(in srgb, var(--color-base-content) 85%, transparent);
 }
 
 .lbb-modal-body :is(h1, h2, h3) {
