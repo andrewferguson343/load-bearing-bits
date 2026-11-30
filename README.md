@@ -9,7 +9,7 @@ engine: Phoenix 1.8 and LiveView, deployed on Railway.
 
 | Page | What it is |
 |---|---|
-| `/` | Landing page: featured topic, recently posted, collections, Foundations and Point Loads |
+| `/` | Landing page: featured topic, recently posted, collections, Foundations and Steel Threads |
 | `/topics` | Every public topic, grouped by collection, with a "Browse by subject" row |
 | `/articles` | Every public multi-part topic |
 | `/collections/:slug` | One collection's topics |
@@ -22,8 +22,8 @@ engine: Phoenix 1.8 and LiveView, deployed on Railway.
 Everything about a topic lives in one registry, `lib/load_bearing_bits/topics.ex`:
 
 - **Kind:** `:series` (shown as **Article**, possibly multi-part), `:foundation` (a single-page
-  primer on the basics), or `:point_load` (a single-page quickie).
-- **Collection:** one home per topic, from `collections.ex`. Foundations and Point Loads are
+  primer on the basics), or `:steel_thread` (a single-page quickie).
+- **Collection:** one home per topic, from `collections.ex`. Foundations and Steel Threads are
   collections with their own strips on the landing page.
 - **Tags:** any number of subjects, from `tags.ex`. Each tag gets its own page.
 - **Prerequisites:** foundation ids to read first, shown as "Before you start" in the sidebar.

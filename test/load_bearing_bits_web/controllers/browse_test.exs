@@ -19,8 +19,8 @@ defmodule LoadBearingBitsWeb.BrowseTest do
       assert has?(page, ~s(#browse-by-type a[href="/collections/foundations"])) ==
                (Topics.by_kind(:foundation) != [])
 
-      assert has?(page, ~s(#browse-by-type a[href="/collections/point-loads"])) ==
-               (Topics.by_kind(:point_load) != [])
+      assert has?(page, ~s(#browse-by-type a[href="/collections/steel-threads"])) ==
+               (Topics.by_kind(:steel_thread) != [])
     end
 
     test "the Articles page shows the same switcher with Articles active", %{conn: conn} do

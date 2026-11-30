@@ -7,7 +7,7 @@
     <p class="lbb-hero-lede">{@collection.description}</p>
   </div>
 
-  <%!-- Foundations and Point Loads double as types, so they get the type switcher with
+  <%!-- Foundations and Steel Threads double as types, so they get the type switcher with
        their segment active; the other collections don't. --%>
   <div :if={@active_kind} class="lbb-browse">
     <Layouts.kind_switcher kinds={@kinds} active={@active_kind} />

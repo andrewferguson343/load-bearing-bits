@@ -575,7 +575,7 @@ h1, h2, h3 {
 .lbb-featured-card,
 .lbb-recent-item,
 .lbb-collection-card,
-.lbb-point-load-card {
+.lbb-steel-thread-card {
   display: block;
   text-decoration: none;
   background: var(--color-base-200);
@@ -587,7 +587,7 @@ h1, h2, h3 {
 a.lbb-featured-card:hover,
 a.lbb-recent-item:hover,
 a.lbb-collection-card:hover,
-a.lbb-point-load-card:hover {
+a.lbb-steel-thread-card:hover {
   border-color: var(--color-primary);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--color-primary) 45%, transparent);
@@ -645,7 +645,7 @@ a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem
 
 .lbb-recent-summary,
 .lbb-collection-description,
-.lbb-point-load-summary {
+.lbb-steel-thread-summary {
   font-size: 0.9rem;
   line-height: 1.6;
   color: color-mix(in srgb, var(--color-base-content) 85%, transparent);
@@ -679,7 +679,7 @@ a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem
   color: color-mix(in srgb, var(--color-base-content) 70%, transparent);
 }
 
-.lbb-point-load-strip {
+.lbb-steel-thread-strip {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(220px, 1fr);
@@ -693,7 +693,7 @@ a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem
   scroll-padding-inline: 0.75rem;
 }
 
-.lbb-point-load-card {
+.lbb-steel-thread-card {
   scroll-snap-align: start;
   padding: 1.25rem;
 }
@@ -716,7 +716,7 @@ a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem
   color: var(--color-primary);
 }
 
-.lbb-point-load-title {
+.lbb-steel-thread-title {
   font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 700;
@@ -837,11 +837,11 @@ a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem
   .lbb-featured-card,
   .lbb-recent-item,
   .lbb-collection-card,
-  .lbb-point-load-card { transition: none; }
+  .lbb-steel-thread-card { transition: none; }
   a.lbb-featured-card:hover,
   a.lbb-recent-item:hover,
   a.lbb-collection-card:hover,
-  a.lbb-point-load-card:hover { transform: none; }
+  a.lbb-steel-thread-card:hover { transform: none; }
 }
 
 /* ======================================================================
@@ -896,7 +896,7 @@ a.lbb-featured-card:hover .lbb-topic-entry-arrow { transform: translateX(0.25rem
 /* Type badges (Layouts.type_badge): filled, one tint per kind. Subject tags below are outlined. */
 .lbb-type-badge--series { background: color-mix(in srgb, var(--color-primary) 18%, transparent); }
 .lbb-type-badge--foundation { background: color-mix(in srgb, var(--color-secondary) 28%, transparent); }
-.lbb-type-badge--point_load { background: color-mix(in srgb, var(--color-accent) 24%, transparent); }
+.lbb-type-badge--steel_thread { background: color-mix(in srgb, var(--color-accent) 24%, transparent); }
 
 .lbb-topic-entry-badges {
   display: flex;

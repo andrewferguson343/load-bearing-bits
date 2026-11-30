@@ -1,6 +1,6 @@
 defmodule LoadBearingBitsWeb.HeapifyIsLinearLive do
   @moduledoc """
-  Point Load: Why Heapify Is O(n), a single-page topic. Skeleton from the CS 680 topic backlog
+  Steel Thread: Why Heapify Is O(n), a single-page topic. Skeleton from the CS 680 topic backlog
   (docs/topic-ideas/README.md).
   """
   use LoadBearingBitsWeb, :live_view

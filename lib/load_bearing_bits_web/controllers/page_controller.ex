@@ -12,8 +12,8 @@ defmodule LoadBearingBitsWeb.PageController do
       foundations_collection: Collections.fetch!(:foundations),
       # Registry order is the suggested reading order.
       foundations: Topics.in_collection(:foundations) |> Enum.take(4),
-      point_loads_collection: Collections.fetch!(:point_loads),
-      point_loads: Topics.by_kind(:point_load) |> Enum.take(4),
+      steel_threads_collection: Collections.fetch!(:steel_threads),
+      steel_threads: Topics.by_kind(:steel_thread) |> Enum.take(4),
       today: Date.utc_today(),
       # Dev builds show reminders where empty sections are hidden on the live site.
       dev_routes?: Application.get_env(:load_bearing_bits, :dev_routes, false)
@@ -44,7 +44,7 @@ defmodule LoadBearingBitsWeb.PageController do
   end
 
   # The Articles type page: every visible multi-part topic, grouped like the Topics page.
-  # Foundations and Point Loads are listed by their collection pages instead.
+  # Foundations and Steel Threads are listed by their collection pages instead.
   def articles(conn, _params) do
     articles = Enum.filter(Topics.visible(), &(&1.kind == :series))
 

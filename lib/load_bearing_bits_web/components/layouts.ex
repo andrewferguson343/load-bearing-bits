@@ -199,7 +199,7 @@ defmodule LoadBearingBitsWeb.Layouts do
 
   @doc """
   A segmented control for browsing by topic kind: All, then one segment per kind that has a
-  public topic (Articles, Foundations, Point Loads). `active` is `:all` or a kind id; the
+  public topic (Articles, Foundations, Steel Threads). `active` is `:all` or a kind id; the
   matching segment is filled and marked `aria-current`.
 
       <Layouts.kind_switcher kinds={Topics.used_kinds()} active={:series} />
@@ -247,11 +247,11 @@ defmodule LoadBearingBitsWeb.Layouts do
 
   @doc "Display name for a topic's kind."
   def kind_label(:foundation), do: "Foundation"
-  def kind_label(:point_load), do: "Point Load"
+  def kind_label(:steel_thread), do: "Steel Thread"
   def kind_label(_series), do: "Article"
 
   @doc """
-  A filled badge naming a topic's kind (Article, Foundation, Point Load). Subject tags are
+  A filled badge naming a topic's kind (Article, Foundation, Steel Thread). Subject tags are
   outlined, so the two read differently side by side.
   """
   attr :kind, :atom, required: true

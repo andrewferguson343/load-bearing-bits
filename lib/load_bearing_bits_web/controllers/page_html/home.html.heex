@@ -110,33 +110,37 @@
       </div>
     </section>
 
-    <%!-- Point Loads: hidden until the first one is public; dev builds show a reminder instead. --%>
-    <p :if={@point_loads == [] and @dev_routes?} id="dev-note-point-loads" class="lbb-dev-note">
-      Dev only: the Point Loads section is hidden on the live site until the first Point Load is
+    <%!-- Steel Threads: hidden until the first one is public; dev builds show a reminder instead. --%>
+    <p
+      :if={@steel_threads == [] and @dev_routes?}
+      id="dev-note-steel-threads"
+      class="lbb-dev-note"
+    >
+      Dev only: the Steel Threads section is hidden on the live site until the first Steel Thread is
       published.
     </p>
     <section
-      :if={@point_loads != []}
-      id="landing-point-loads"
-      aria-labelledby="point-loads-heading"
+      :if={@steel_threads != []}
+      id="landing-steel-threads"
+      aria-labelledby="steel-threads-heading"
     >
       <.section_heading
-        id="point-loads-heading"
-        title={@point_loads_collection.name}
-        link={collection_path(@point_loads_collection)}
-        link_label="All Point Loads"
+        id="steel-threads-heading"
+        title={@steel_threads_collection.name}
+        link={collection_path(@steel_threads_collection)}
+        link_label="All Steel Threads"
       >
-        <:tagline>{@point_loads_collection.description}</:tagline>
+        <:tagline>{@steel_threads_collection.description}</:tagline>
       </.section_heading>
-      <div class="lbb-point-load-strip">
+      <div class="lbb-steel-thread-strip">
         <.link
-          :for={topic <- @point_loads}
-          id={"point-load-#{topic.id}"}
+          :for={topic <- @steel_threads}
+          id={"steel-thread-#{topic.id}"}
           navigate={LoadBearingBits.Topics.entry_path(topic)}
-          class="lbb-point-load-card"
+          class="lbb-steel-thread-card"
         >
-          <h3 class="lbb-point-load-title">{topic.label}</h3>
-          <p class="lbb-point-load-summary">
+          <h3 class="lbb-steel-thread-title">{topic.label}</h3>
+          <p class="lbb-steel-thread-summary">
             {LoadBearingBits.Topics.card_summary(topic)}
           </p>
         </.link>
@@ -162,16 +166,16 @@
       >
         <:tagline>{@foundations_collection.description}</:tagline>
       </.section_heading>
-      <div class="lbb-point-load-strip">
+      <div class="lbb-steel-thread-strip">
         <.link
           :for={{topic, n} <- Enum.with_index(@foundations, 1)}
           id={"foundation-#{topic.id}"}
           navigate={LoadBearingBits.Topics.entry_path(topic)}
-          class="lbb-point-load-card"
+          class="lbb-steel-thread-card"
         >
           <span class="lbb-foundation-step">{String.pad_leading("#{n}", 2, "0")}</span>
-          <h3 class="lbb-point-load-title">{topic.label}</h3>
-          <p class="lbb-point-load-summary">
+          <h3 class="lbb-steel-thread-title">{topic.label}</h3>
+          <p class="lbb-steel-thread-summary">
             {LoadBearingBits.Topics.card_summary(topic)}
           </p>
         </.link>
