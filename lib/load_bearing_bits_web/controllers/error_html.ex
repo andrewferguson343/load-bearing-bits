@@ -5,7 +5,7 @@ defmodule LoadBearingBitsWeb.ErrorHTML do
   404 and 500 get branded pages. They are complete HTML documents that only load the
   site stylesheet: no root layout, no LiveView, no JavaScript and no database access,
   so the 500 page can still render when whatever broke is part of the normal page stack.
-  The theme follows the visitor's system light/dark setting (the theme switcher is JS).
+  The site is dark-only (`data-theme="dark"`), like the root layout.
 
   Preview them in dev at /dev/errors/404 and /dev/errors/500 (dev shows the debug
   page for real errors).
@@ -44,7 +44,7 @@ defmodule LoadBearingBitsWeb.ErrorHTML do
   defp error_page(assigns) do
     ~H"""
     <!DOCTYPE html>
-    <html lang="en">
+    <html lang="en" data-theme="dark">
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
