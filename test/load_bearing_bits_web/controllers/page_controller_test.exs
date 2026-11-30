@@ -42,19 +42,19 @@ defmodule LoadBearingBitsWeb.PageControllerTest do
                )
       end
 
-      refute has?(page, "#collection-point-loads")
+      refute has?(page, "#collection-steel-threads")
       refute has?(page, "#collection-foundations")
     end
 
-    test "empty Foundations and Point Loads sections are hidden, not shown as placeholders",
+    test "empty Foundations and Steel Threads sections are hidden, not shown as placeholders",
          %{conn: conn} do
       page = doc(conn, ~p"/")
 
       assert has?(page, "#landing-foundations") == (Topics.in_collection(:foundations) != [])
-      assert has?(page, "#landing-point-loads") == (Topics.by_kind(:point_load) != [])
+      assert has?(page, "#landing-steel-threads") == (Topics.by_kind(:steel_thread) != [])
       # The dev-only reminders only render when dev_routes is on (it's off in tests).
       refute has?(page, "#dev-note-foundations")
-      refute has?(page, "#dev-note-point-loads")
+      refute has?(page, "#dev-note-steel-threads")
     end
 
     test "every page has the site footer with its links", %{conn: conn} do
@@ -110,7 +110,7 @@ defmodule LoadBearingBitsWeb.PageControllerTest do
     end
 
     test "show an empty state when nothing is public yet", %{conn: conn} do
-      assert has?(doc(conn, ~p"/collections/point-loads"), "#collection-empty")
+      assert has?(doc(conn, ~p"/collections/steel-threads"), "#collection-empty")
     end
 
     test "404 for an unknown slug", %{conn: conn} do

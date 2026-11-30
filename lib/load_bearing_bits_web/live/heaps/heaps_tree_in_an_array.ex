@@ -21,7 +21,7 @@ defmodule LoadBearingBitsWeb.HeapsTreeInAnArrayLive do
             - Parent and child index math (CLRS is 1-indexed; Python is 0-indexed)
             - Sift up and sift down
             - Insert and extract-min, and why both are O(log n)
-            - Building a heap bottom-up (link to the heapify Point Load)
+            - Building a heap bottom-up (link to the heapify Steel Thread)
             Read: CLRS §6.1, §6.2, §6.3; Sedgewick & Wayne §2.4
           --%>
           <p>Placeholder: TODO(andrew)</p>

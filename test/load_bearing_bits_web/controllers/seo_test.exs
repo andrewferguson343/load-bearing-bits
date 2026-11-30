@@ -106,7 +106,7 @@ defmodule LoadBearingBitsWeb.SEOTest do
 
       assert body =~ "/collections/example-collection</loc>"
       # Empty collections stay out of the sitemap.
-      refute body =~ "/collections/point-loads</loc>"
+      refute body =~ "/collections/steel-threads</loc>"
     end
   end
 end

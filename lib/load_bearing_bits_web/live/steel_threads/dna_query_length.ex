@@ -1,6 +1,6 @@
 defmodule LoadBearingBitsWeb.DnaQueryLengthLive do
   @moduledoc """
-  Point Load: How Long Should a DNA Query Be?, a single-page topic. Skeleton from the CS 680 topic backlog
+  Steel Thread: How Long Should a DNA Query Be?, a single-page topic. Skeleton from the CS 680 topic backlog
   (docs/topic-ideas/README.md).
   """
   use LoadBearingBitsWeb, :live_view

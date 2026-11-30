@@ -1,6 +1,6 @@
 defmodule LoadBearingBitsWeb.RsyncLive do
   @moduledoc """
-  Point Load: How rsync Knows What Changed, a single-page topic. Applied Rabin-Karp, from the
+  Steel Thread: How rsync Knows What Changed, a single-page topic. Applied Rabin-Karp, from the
   topic backlog (docs/topic-ideas/README.md, Tier 3).
   """
   use LoadBearingBitsWeb, :live_view

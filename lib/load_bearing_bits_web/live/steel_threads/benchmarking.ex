@@ -1,6 +1,6 @@
 defmodule LoadBearingBitsWeb.BenchmarkingLive do
   @moduledoc """
-  Point Load: Benchmarking Without Lying to Yourself, a single-page topic. Skeleton from the CS 680 topic backlog
+  Steel Thread: Benchmarking Without Lying to Yourself, a single-page topic. Skeleton from the CS 680 topic backlog
   (docs/topic-ideas/README.md).
   """
   use LoadBearingBitsWeb, :live_view

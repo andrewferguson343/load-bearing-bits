@@ -4,7 +4,7 @@ defmodule LoadBearingBits.Collections do
   `LoadBearingBits.Topics`). Each one gets a card on the landing page and a
   page at `/collections/<slug>`.
 
-  `:point_loads` holds single-page quickies (`kind: :point_load`) and `:foundations` holds
+  `:steel_threads` holds single-page quickies (`kind: :steel_thread`) and `:foundations` holds
   short primers (`kind: :foundation`, listed in suggested reading order). Both get their
   own strip on the landing page instead of a card in the collections grid.
   """
@@ -16,7 +16,7 @@ defmodule LoadBearingBits.Collections do
       name: "Foundations",
       # TODO(andrew) Placeholder description.
       description: "Placeholder: TODO(andrew) describe the Foundations collection.",
-      # Sorts after the themed collections on the Topics page, just above Point Loads; the
+      # Sorts after the themed collections on the Topics page, just above Steel Threads; the
       # landing page places its strip explicitly and ignores this.
       order: 98
     },
@@ -39,19 +39,19 @@ defmodule LoadBearingBits.Collections do
       order: 2
     },
     %{
-      id: :point_loads,
-      slug: "point-loads",
-      name: "Point Loads",
+      id: :steel_threads,
+      slug: "steel-threads",
+      name: "Steel Threads",
       # TODO(andrew) Placeholder description.
-      description: "Placeholder: TODO(andrew) describe the Point Loads collection.",
+      description: "Placeholder: TODO(andrew) describe the Steel Threads collection.",
       order: 99
     }
   ]
 
   def all, do: Enum.sort_by(@collections, & &1.order)
 
-  @doc "Collections shown as cards in the landing page grid. Foundations and Point Loads get their own strips."
-  def grid, do: Enum.reject(all(), &(&1.id in [:foundations, :point_loads]))
+  @doc "Collections shown as cards in the landing page grid. Foundations and Steel Threads get their own strips."
+  def grid, do: Enum.reject(all(), &(&1.id in [:foundations, :steel_threads]))
 
   def fetch!(id),
     do: Enum.find(@collections, &(&1.id == id)) || raise("unknown collection #{inspect(id)}")

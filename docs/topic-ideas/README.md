@@ -8,7 +8,7 @@ Ranked by grade weight × difficulty × how soon the course needs it.
 
 **Skeletons exist for every topic below:** registry entries in `lib/load_bearing_bits/topics.ex`
 (all gated, none in `public_topics`), routes, and one page per lesson under
-`lib/load_bearing_bits_web/live/{huffman_coding,heaps,balanced_trees,foundations,point_loads}/`.
+`lib/load_bearing_bits_web/live/{huffman_coding,heaps,balanced_trees,foundations,steel_threads}/`.
 Each entry page opens with a draft hook; every page has its outline and reading list in a
 `TODO(andrew)` comment. Run `mix phx.server` and they all show up in dev.
 
@@ -95,7 +95,7 @@ Write these **instead of** quiz study notes, not on top of them.
 | Recurrences and the Master Theorem | Merge sort vs. quicksort | 2-1 Assignment | CLRS **§2.3** (merge sort), **§4.3** (substitution), **§4.4** (recursion trees), **§4.5** (master method) |
 | DFS Discovery/Finish Times | Discovery and finish times, edge classification, tracing | 3-2 Quiz | CLRS **§20.3**: the parenthesis theorem, the white-path theorem, tree/back/forward/cross edges |
 
-## Tier 3: Point Loads (one idea each)
+## Tier 3: Steel Threads (one idea each)
 
 | Topic | The idea | Helps with | Read |
 |---|---|---|---|
@@ -104,9 +104,9 @@ Write these **instead of** quiz study notes, not on top of them.
 | Why Quicksort Goes Quadratic on Sorted Data | First-element pivots fail on sorted input | 2-1 Assignment | CLRS **§7.1** (partition), **§7.2** (worst/best case), **§7.3** (randomized version), **§7.4** (analysis) |
 | Benchmarking Without Lying to Yourself | Median of runs, a fresh input each run, I/O kept out of the timing, the recursion limit | 2-1, 3-1, 8-1, 9-1 | Not a CLRS topic. Python [`timeit`](https://docs.python.org/3/library/timeit.html) (its notes on why min/median beat mean), [`sys.setrecursionlimit`](https://docs.python.org/3/library/sys.html#sys.setrecursionlimit) |
 | Insertion Sort on a Linked List Isn't Faster | Shifting is cheap, but you still walk to the right spot first | 2-2 Assignment | CLRS **§2.1** (insertion sort), **§10.1** (arrays), **§10.2** (linked lists) |
-| How rsync Knows What Changed | Rabin-Karp's rolling hash, applied: content-defined chunking finds an edit in a huge file. Companion to the DNA point load (same n·p argument) | 4-2 Short Paper | CLRS **§32.2**; Tridgell & Mackerras, "The rsync algorithm" (ANU TR-CS-96-05, 1996); Muthitacharoen, Chen & Mazières, "A Low-bandwidth Network File System" (SOSP 2001) |
+| How rsync Knows What Changed | Rabin-Karp's rolling hash, applied: content-defined chunking finds an edit in a huge file. Companion to the DNA steel thread (same n·p argument) | 4-2 Short Paper | CLRS **§32.2**; Tridgell & Mackerras, "The rsync algorithm" (ANU TR-CS-96-05, 1996); Muthitacharoen, Chen & Mazières, "A Low-bandwidth Network File System" (SOSP 2001) |
 
-**Applied point-load rule:** start from a real system and bring in the algorithm as the way to
+**Applied steel-thread rule:** start from a real system and bring in the algorithm as the way to
 explain it, the way Load Bearing Math does. More in that style (not scaffolded): winnowing for
 plagiarism detection, Spanning Tree Protocol in Ethernet switches, clustering by cutting MST
 edges, randomized-Prim's mazes, and "Prim's is Dijkstra with one line changed".

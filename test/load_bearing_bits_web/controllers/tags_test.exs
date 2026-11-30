@@ -61,7 +61,7 @@ defmodule LoadBearingBitsWeb.TagsTest do
 
       assert Layouts.kind_label(:series) == "Article"
       assert Layouts.kind_label(:foundation) == "Foundation"
-      assert Layouts.kind_label(:point_load) == "Point Load"
+      assert Layouts.kind_label(:steel_thread) == "Steel Thread"
     end
 
     test "show on topic cards and in the topic sidebar", %{conn: conn} do

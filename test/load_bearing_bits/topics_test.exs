@@ -7,7 +7,7 @@ defmodule LoadBearingBits.TopicsTest do
     collection_ids = Enum.map(Collections.all(), & &1.id)
 
     for topic <- Topics.all() do
-      assert topic.kind in [:series, :point_load, :foundation], "#{topic.id}: bad kind"
+      assert topic.kind in [:series, :steel_thread, :foundation], "#{topic.id}: bad kind"
       assert is_nil(topic.collection) or topic.collection in collection_ids, "#{topic.id}"
       assert is_nil(topic.published_on) or match?(%Date{}, topic.published_on)
       assert is_boolean(topic.featured)
@@ -34,10 +34,10 @@ defmodule LoadBearingBits.TopicsTest do
     assert Topics.prerequisites(%{}) == []
   end
 
-  test "Foundations and Point Loads stay out of the landing grid" do
+  test "Foundations and Steel Threads stay out of the landing grid" do
     grid_ids = Enum.map(Collections.grid(), & &1.id)
     refute :foundations in grid_ids
-    refute :point_loads in grid_ids
+    refute :steel_threads in grid_ids
   end
 
   test "collection slugs are unique" do

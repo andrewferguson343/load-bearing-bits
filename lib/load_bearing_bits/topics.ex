@@ -6,7 +6,7 @@ defmodule LoadBearingBits.Topics do
   Fields on each topic:
 
     * `collection` - id from `LoadBearingBits.Collections` (or `nil`)
-    * `kind` - `:series` for multi-part topics, `:point_load` for single-page quickies,
+    * `kind` - `:series` for multi-part topics, `:steel_thread` for single-page quickies,
       `:foundation` for short primers on the basics (collection `:foundations`)
     * `published_on` - `Date` it went public; orders "Recently posted" and drives the "New"
       badge. Not displayed (`nil` sorts last).
@@ -295,12 +295,12 @@ defmodule LoadBearingBits.Topics do
         %{key: :overview, number: "00", label: "Overview", path: "/depth-first-search"}
       ]
     },
-    # Point Loads: single-page quickies, one idea each.
+    # Steel Threads: single-page quickies, one idea each.
     %{
       id: :heapify_is_linear,
       tags: [:data_structures, :complexity],
-      collection: :point_loads,
-      kind: :point_load,
+      collection: :steel_threads,
+      kind: :steel_thread,
       published_on: nil,
       summary: nil,
       featured: false,
@@ -315,8 +315,8 @@ defmodule LoadBearingBits.Topics do
     %{
       id: :dna_query_length,
       tags: [:strings, :searching],
-      collection: :point_loads,
-      kind: :point_load,
+      collection: :steel_threads,
+      kind: :steel_thread,
       published_on: nil,
       summary: nil,
       featured: false,
@@ -331,8 +331,8 @@ defmodule LoadBearingBits.Topics do
     %{
       id: :quicksort_worst_case,
       tags: [:sorting],
-      collection: :point_loads,
-      kind: :point_load,
+      collection: :steel_threads,
+      kind: :steel_thread,
       published_on: nil,
       summary: nil,
       featured: false,
@@ -347,8 +347,8 @@ defmodule LoadBearingBits.Topics do
     %{
       id: :benchmarking,
       tags: [:performance],
-      collection: :point_loads,
-      kind: :point_load,
+      collection: :steel_threads,
+      kind: :steel_thread,
       published_on: nil,
       summary: nil,
       featured: false,
@@ -363,8 +363,8 @@ defmodule LoadBearingBits.Topics do
     %{
       id: :linked_list_insertion_sort,
       tags: [:sorting, :data_structures],
-      collection: :point_loads,
-      kind: :point_load,
+      collection: :steel_threads,
+      kind: :steel_thread,
       published_on: nil,
       summary: nil,
       featured: false,
@@ -376,13 +376,13 @@ defmodule LoadBearingBits.Topics do
         %{key: :overview, number: "00", label: "Overview", path: "/linked-list-insertion-sort"}
       ]
     },
-    # Applied point load (docs/topic-ideas/README.md, Tier 3): a real system first, the
+    # Applied steel thread (docs/topic-ideas/README.md, Tier 3): a real system first, the
     # algorithm as the way to explain it.
     %{
       id: :rsync,
       tags: [:strings, :searching],
-      collection: :point_loads,
-      kind: :point_load,
+      collection: :steel_threads,
+      kind: :steel_thread,
       published_on: nil,
       summary: nil,
       featured: false,
@@ -424,7 +424,7 @@ defmodule LoadBearingBits.Topics do
     |> Enum.take(limit)
   end
 
-  @doc "Visible topics of one kind (`:series`, `:foundation` or `:point_load`), newest first."
+  @doc "Visible topics of one kind (`:series`, `:foundation` or `:steel_thread`), newest first."
   def by_kind(kind), do: recent(length(@topics)) |> Enum.filter(&(&1.kind == kind))
 
   @doc """
@@ -445,10 +445,10 @@ defmodule LoadBearingBits.Topics do
   @doc "Visible topics carrying a tag, in registry order."
   def with_tag(tag_id), do: Enum.filter(visible(), &(tag_id in Map.get(&1, :tags, [])))
 
-  # Topic kinds as browsable types. Foundations and Point Loads already have a page each
+  # Topic kinds as browsable types. Foundations and Steel Threads already have a page each
   # (their collections), so those link there; Articles get their own page.
-  # TODO(andrew) "Foundations" and "Point Loads" are Load Bearing Math's names: rename them
-  # here, in Collections and in Layouts.kind_label/1 if this site wants its own.
+  # TODO(andrew) "Foundations" is Load Bearing Math's name: rename it here, in Collections
+  # and in Layouts.kind_label/1 if this site wants its own.
   @kinds [
     %{id: :series, label: "Articles", path: "/articles"},
     %{
@@ -458,10 +458,10 @@ defmodule LoadBearingBits.Topics do
       collection: :foundations
     },
     %{
-      id: :point_load,
-      label: "Point Loads",
-      path: "/collections/point-loads",
-      collection: :point_loads
+      id: :steel_thread,
+      label: "Steel Threads",
+      path: "/collections/steel-threads",
+      collection: :steel_threads
     }
   ]
 

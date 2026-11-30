@@ -1,6 +1,6 @@
 defmodule LoadBearingBitsWeb.QuicksortWorstCaseLive do
   @moduledoc """
-  Point Load: Quicksort's Worst Case, a single-page topic. Skeleton from the CS 680 topic backlog
+  Steel Thread: Quicksort's Worst Case, a single-page topic. Skeleton from the CS 680 topic backlog
   (docs/topic-ideas/README.md).
   """
   use LoadBearingBitsWeb, :live_view

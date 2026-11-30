@@ -1,6 +1,6 @@
 defmodule LoadBearingBitsWeb.LinkedListInsertionSortLive do
   @moduledoc """
-  Point Load: Insertion Sort on a Linked List Isn't Faster, a single-page topic. Skeleton from the CS 680 topic backlog
+  Steel Thread: Insertion Sort on a Linked List Isn't Faster, a single-page topic. Skeleton from the CS 680 topic backlog
   (docs/topic-ideas/README.md).
   """
   use LoadBearingBitsWeb, :live_view
