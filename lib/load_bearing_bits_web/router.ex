@@ -132,6 +132,13 @@ defmodule LoadBearingBitsWeb.Router do
       live "/outbreak-tree-prims-algorithm", OutbreakTreePrimsAlgorithmLive
       live "/outbreak-tree-tracing-an-outbreak", OutbreakTreeTracingAnOutbreakLive
     end
+
+    live_session :which_virus, on_mount: {LoadBearingBitsWeb.TopicAuth, :which_virus} do
+      live "/which-virus", WhichVirusLive
+      live "/which-virus-dna-basics", WhichVirusDnaBasicsLive
+      live "/which-virus-rabin-karp", WhichVirusRabinKarpLive
+      live "/which-virus-identifying-the-virus", WhichVirusIdentifyingTheVirusLive
+    end
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
