@@ -1,31 +1,27 @@
 <Layouts.app flash={@flash}>
-  <%!-- Copied word for word from Load Bearing Math; only the site name changed.
-       TODO(andrew) The copy is still about math: the title, lede, mission, the "How I work"
-       examples, "About the topics" and "Outside of math". Rewrite those for Bits. --%>
   <article id="about-page" class="lbb-about">
     <header class="lbb-hero lbb-about-hero">
       <p class="lbb-eyebrow">About</p>
-      <h1 class="lbb-hero-title">The math that holds things up</h1>
+      <h1 class="lbb-hero-title">The algorithms that hold things up</h1>
       <p class="lbb-hero-lede">
-        Load Bearing Bits is a collection of short, hands-on walkthroughs of the math behind the
-        systems we use every day: search, rate limiters, autoscalers, capacity planning, and more.
-        Every piece is worked out by an engineer who uses this math on the job and has spent years
-        teaching it.
+        Load Bearing Bits is a collection of short walkthroughs of the algorithms behind the software
+        we use every day: how each one works, and where it actually gets used. Every piece is written
+        by an engineer who uses these ideas on the job and has spent years teaching them.
       </p>
     </header>
 
     <section id="about-mission" class="lbb-about-section">
       <p>
-        So much of computer science, and of the technology around us, is built on mathematics. As
-        software matured, a lot of that math got abstracted away, and the same thing is happening again
-        with AI. That's fine until something breaks. Then the math is the only thing that tells you why.
+        Most programmers never write a sorting algorithm or a hash table after school. Libraries
+        handle it, and now AI writes a lot of the rest. That's fine until something gets slow or
+        breaks in a way nobody expected. Then the algorithm underneath is the only thing that tells
+        you why.
       </p>
       <p>
-        It's also more approachable than its reputation. Most math aversion isn't about ability. It's
-        the overwhelming feeling of looking at a problem all at once. That feeling fades as the problem
-        gets broken into smaller pieces, and once things start clicking, it's one of the most enjoyable
-        feelings there is. It took until calculus for all of it to click for me, so if it hasn't clicked
-        for you yet, you're in good company.
+        Algorithms also have a reputation for being harder than they are. Textbooks and interviews
+        make them feel like puzzles you either get or you don't. Most of them come down to one or
+        two simple ideas, and once you see those ideas, the rest follows. That's what each topic
+        here tries to do.
       </p>
     </section>
 
@@ -34,7 +30,7 @@
       <p>
         I'm Andrew Ferguson, a software engineer with a focus on systems. I've worked in aerospace,
         space systems, and large-scale systems integration, and nearly all of it runs on the kind of
-        math you'll find on this site. My background is in computer science and mathematics.
+        algorithms you'll find on this site. My background is in computer science and mathematics.
       </p>
       <p>
         Teaching has always run alongside the engineering. Understanding something well enough to
@@ -58,11 +54,10 @@
       <p>
         Whether it's a system or a student, the approach is the same: break the problem into pieces
         small enough to reason about, work them by hand, and check the answer against reality. "You'll
-        never use this" is one of the most common things said about math, and it's rarely true:
-        <%!-- TODO(andrew) In LBM these linked to its cosine similarity and Little's Law topics,
-             which Bits doesn't have. Link Bits topics here, or swap the examples. --%>
-        cosine similarity is how search engines decide what counts as similar, and Little's Law
-        is how you size a server's worker pool.
+        never use this" gets said about algorithms all the time, and it's rarely true. The same
+        algorithm that finds the cheapest way to connect a network helps epidemiologists trace an
+        outbreak, and a string search from 1987 helps labs identify viruses.
+        <%!-- TODO(andrew) Link the outbreak and virus articles here once they're public. --%>
       </p>
       <p>
         With students, that means they work through the problems themselves, with me as a guide, and we
@@ -73,18 +68,16 @@
 
     <section id="about-site" class="lbb-about-section" aria-labelledby="about-site-heading">
       <h2 id="about-site-heading">About the topics</h2>
-      <%!-- TODO(andrew) Bits has no Suggest a topic button or Check My Math reveals yet. --%>
       <p>
-        Every topic here is worked out by hand. The worked examples sit behind a button so you can skip
-        them, or click through and check the work. If you find a mistake, please tell me. And if there's
-        something you'd like to see covered, use the Suggest a topic button at the top of the page.
+        Each topic explains one algorithm, shows a working implementation, and follows it to a real
+        problem it solves. If you find a mistake, please tell me.
       </p>
     </section>
 
     <section id="about-personal" class="lbb-about-section">
       <p class="lbb-about-personal">
-        Outside of math, I'm based in New Hampshire and have lived all over New England. I like
-        skiing, gaming, reading, and spending time with my dog, cat, and newborn.
+        Outside of work, I'm based in New Hampshire and have lived all over New England. I like
+        skiing, gaming, reading, and spending time with my dog, cat, and family.
       </p>
     </section>
 
