@@ -57,7 +57,7 @@
    Light is Latte: Catppuccin's own light flavor, same roles with the deeper Latte hues. */
 @plugin "daisyui/packages/bundle/daisyui-theme" {
   name: "dark";
-  default: false;
+  default: true;
   prefersdark: true;
   color-scheme: "dark";
   --color-base-100: #11111b;
@@ -92,7 +92,7 @@
 
 @plugin "daisyui/packages/bundle/daisyui-theme" {
   name: "light";
-  default: true;
+  default: false;
   prefersdark: false;
   color-scheme: "light";
   --color-base-100: #eff1f5;
@@ -276,7 +276,7 @@ h1, h2, h3 {
   white-space: nowrap;
 }
 
-/* Mobile menu: hidden on desktop, replaces the nav + theme toggle on narrow screens */
+/* Mobile menu: hidden on desktop, replaces the nav on narrow screens */
 .lbb-menu-button {
   display: none;
   align-items: center;
@@ -341,29 +341,12 @@ h1, h2, h3 {
   padding-left: 0.85rem;
 }
 
-.lbb-mobile-nav-theme {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 1rem;
-  padding: 0 0.5rem;
-  font-family: var(--font-heading);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: color-mix(in srgb, var(--color-base-content) 72%, transparent);
-}
-
 @media (max-width: 720px) {
   .lbb-header-inner {
     padding: 0.75rem 1rem;
   }
 
   .lbb-header-right .lbb-nav,
-  .lbb-header-theme {
-    display: none;
-  }
-
   .lbb-menu-button {
     display: inline-flex;
   }

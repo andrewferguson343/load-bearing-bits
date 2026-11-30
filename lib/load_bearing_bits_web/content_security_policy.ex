@@ -4,9 +4,8 @@ defmodule LoadBearingBitsWeb.ContentSecurityPolicy do
   `:browser` pipeline).
 
   Scripts are locked down: only same-origin files (app.js and its lazy chunks) plus inline
-  scripts carrying this request's nonce run. The one inline script, the theme loader in
-  root.html.heex, gets `nonce={@csp_nonce}` because it has to run before first paint to avoid a
-  light/dark flash. JSON-LD `<script type="application/ld+json">` blocks are data, not code,
+  scripts carrying this request's nonce run. The layouts have no inline scripts today; one that
+  must run before first paint would take `nonce={@csp_nonce}` (assigned here). JSON-LD `<script type="application/ld+json">` blocks are data, not code,
   so CSP doesn't apply to them.
 
   Styles allow `'unsafe-inline'`: page-level `<style>` blocks, KaTeX, Plotly and LiveView's

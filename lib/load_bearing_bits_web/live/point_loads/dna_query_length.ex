@@ -29,7 +29,8 @@ defmodule LoadBearingBitsWeb.DnaQueryLengthLive do
             - Probability a random position matches: 4⁻ᵐ
             - Expected random matches ≈ n·4⁻ᵐ
             - Solve for m: m > log₄ n
-            - Same idea in Rabin-Karp's spurious hits
+            - Same n·p argument sizes Rabin-Karp's spurious hits and rsync's chunks: link
+              "How rsync Knows What Changed" (/rsync)
             Read: CLRS §32.1, §32.2; Sedgewick & Wayne §5.3
           --%>
           <p>Placeholder: TODO(andrew)</p>

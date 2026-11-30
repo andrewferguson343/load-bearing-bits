@@ -5,25 +5,15 @@ defmodule LoadBearingBitsWeb.ContentSecurityPolicyTest do
 
   defp csp(conn), do: conn |> get_resp_header("content-security-policy") |> List.first()
 
-  defp script_nonce(html) do
-    html
-    |> LazyHTML.from_document()
-    |> LazyHTML.query("script[nonce]")
-    |> LazyHTML.attribute("nonce")
-    |> List.first()
-  end
-
-  test "pages get a CSP whose nonce matches the inline theme script", %{conn: conn} do
+  test "pages get a CSP that only allows same-origin and nonced scripts", %{conn: conn} do
     conn = get(conn, ~p"/")
     header = csp(conn)
 
     assert header =~ "default-src 'self'"
     assert header =~ "object-src 'none'"
     assert header =~ "frame-ancestors 'none'"
-
-    nonce = script_nonce(html_response(conn, 200))
-    assert is_binary(nonce) and byte_size(nonce) >= 16
-    assert header =~ "script-src 'self' 'nonce-#{nonce}'"
+    assert header =~ ~r/script-src 'self' 'nonce-[A-Za-z0-9+\/]{16,}'/
+    assert conn.assigns.csp_nonce
   end
 
   test "the nonce is different on every request", %{conn: conn} do
@@ -33,11 +23,17 @@ defmodule LoadBearingBitsWeb.ContentSecurityPolicyTest do
     refute first == second
   end
 
-  test "LiveView pages carry the nonce through to the root layout", %{conn: conn} do
+  test "LiveView pages get the CSP and still mount", %{conn: conn} do
     conn = get(conn, ~p"/example-part-one")
-    nonce = script_nonce(html_response(conn, 200))
 
-    assert csp(conn) =~ "'nonce-#{nonce}'"
+    assert csp(conn) =~ "'nonce-#{conn.assigns.csp_nonce}'"
     assert {:ok, _view, _html} = live(conn)
+  end
+
+  test "the site is dark-only, with no theme switcher", %{conn: conn} do
+    html = conn |> get(~p"/") |> html_response(200) |> LazyHTML.from_document()
+
+    assert html |> LazyHTML.query("html[data-theme=dark]") |> Enum.count() == 1
+    assert html |> LazyHTML.query("[data-phx-theme]") |> Enum.empty?()
   end
 end

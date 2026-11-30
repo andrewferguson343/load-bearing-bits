@@ -21,6 +21,37 @@ defmodule LoadBearingBits.Topics do
   @public_topics Application.compile_env(:load_bearing_bits, :public_topics, [])
 
   @topics [
+    # First article: listed first, and featured in dev. In test only :example is public, so
+    # :example stays the featured fallback there.
+    %{
+      id: :outbreak_tree,
+      tags: [:graphs, :greedy],
+      collection: :algorithms,
+      kind: :series,
+      published_on: nil,
+      summary: nil,
+      featured: true,
+      prerequisites: [],
+      number: "15",
+      # TODO(andrew) Working title and lesson titles.
+      label: "Tracing an Outbreak with a Tree",
+      description: "Prim's algorithm, put to work tracing an outbreak.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/outbreak-tree"},
+        %{
+          key: :prims_algorithm,
+          number: "01",
+          label: "Prim's Algorithm",
+          path: "/outbreak-tree-prims-algorithm"
+        },
+        %{
+          key: :tracing_an_outbreak,
+          number: "02",
+          label: "Tracing an Outbreak",
+          path: "/outbreak-tree-tracing-an-outbreak"
+        }
+      ]
+    },
     # Scaffold example: shows the shape of a two-part series and backs the test suite
     # (config/test.exs makes it public there). When a real topic replaces it, repoint the
     # `:example` / `/example` references in test/ and config/test.exs at that topic.
@@ -318,6 +349,25 @@ defmodule LoadBearingBits.Topics do
       description: "Placeholder: TODO(andrew) write this topic's description.",
       lessons: [
         %{key: :overview, number: "00", label: "Overview", path: "/linked-list-insertion-sort"}
+      ]
+    },
+    # Applied point load (docs/topic-ideas/README.md, Tier 3): a real system first, the
+    # algorithm as the way to explain it.
+    %{
+      id: :rsync,
+      tags: [:strings, :searching],
+      collection: :point_loads,
+      kind: :point_load,
+      published_on: nil,
+      summary: nil,
+      featured: false,
+      prerequisites: [],
+      number: "13",
+      # TODO(andrew) Working title.
+      label: "How rsync Knows What Changed",
+      description: "Placeholder: TODO(andrew) write this topic's description.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/rsync"}
       ]
     }
   ]

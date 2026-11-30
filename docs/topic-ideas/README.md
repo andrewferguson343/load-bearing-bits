@@ -19,6 +19,17 @@ and benchmarking. Cite them if you use them.
 
 ## Tier 1: Series (the flagships)
 
+### 0. Tracing an Outbreak with a Tree (the first article)
+
+Featured and listed first. Lives in `lib/load_bearing_bits_web/live/outbreak_tree/`.
+
+- 00 Overview
+- 01 Prim's Algorithm, with the Elixir implementation
+- 02 Tracing an Outbreak: the real-world example
+
+**Read:**
+- CLRS **§21.1** Growing a minimum spanning tree (the cut property, Theorem 21.1), **§21.2** Kruskal's and Prim's
+
 ### 1. Huffman Coding, End to End
 **Helps with:** 7-1 Short Paper, 7-2 Quiz, 9-1 Project Two (27% of the grade)
 
@@ -93,6 +104,12 @@ Write these **instead of** quiz study notes, not on top of them.
 | Why Quicksort Goes Quadratic on Sorted Data | First-element pivots fail on sorted input | 2-1 Assignment | CLRS **§7.1** (partition), **§7.2** (worst/best case), **§7.3** (randomized version), **§7.4** (analysis) |
 | Benchmarking Without Lying to Yourself | Median of runs, a fresh input each run, I/O kept out of the timing, the recursion limit | 2-1, 3-1, 8-1, 9-1 | Not a CLRS topic. Python [`timeit`](https://docs.python.org/3/library/timeit.html) (its notes on why min/median beat mean), [`sys.setrecursionlimit`](https://docs.python.org/3/library/sys.html#sys.setrecursionlimit) |
 | Insertion Sort on a Linked List Isn't Faster | Shifting is cheap, but you still walk to the right spot first | 2-2 Assignment | CLRS **§2.1** (insertion sort), **§10.1** (arrays), **§10.2** (linked lists) |
+| How rsync Knows What Changed | Rabin-Karp's rolling hash, applied: content-defined chunking finds an edit in a huge file. Companion to the DNA point load (same n·p argument) | 4-2 Short Paper | CLRS **§32.2**; Tridgell & Mackerras, "The rsync algorithm" (ANU TR-CS-96-05, 1996); Muthitacharoen, Chen & Mazières, "A Low-bandwidth Network File System" (SOSP 2001) |
+
+**Applied point-load rule:** start from a real system and bring in the algorithm as the way to
+explain it, the way Load Bearing Math does. More in that style (not scaffolded): winnowing for
+plagiarism detection, Spanning Tree Protocol in Ethernet switches, clustering by cutting MST
+edges, randomized-Prim's mazes, and "Prim's is Dijkstra with one line changed".
 
 **Bonus for 8-1's "alternative solution":** CLRS **§11.2** (hash tables with chaining) and **§11.3** (hash functions) back up the "use a dict instead" argument with real analysis.
 
