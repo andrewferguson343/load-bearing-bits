@@ -17,7 +17,7 @@ defmodule LoadBearingBitsWeb.ErrorHTML do
     <.error_page
       code="404"
       title="Page not found"
-      message="Placeholder: TODO(andrew) write the 404 message."
+      message="Nothing lives at this address. The link might be old, or the page may have moved while I was rearranging things."
     />
     """
   end
@@ -27,7 +27,7 @@ defmodule LoadBearingBitsWeb.ErrorHTML do
     <.error_page
       code="500"
       title="Something went wrong"
-      message="Placeholder: TODO(andrew) write the 500 message."
+      message="That one's on me, not you. The error has been logged; try again in a moment, or head back home."
     />
     """
   end

@@ -17,9 +17,8 @@ defmodule LoadBearingBitsWeb.SEO do
   @site_name "Load Bearing Bits"
   @author "Andrew Ferguson"
   # The home page's <title>: the brand plus what the site is, so it reads well in search results.
-  # TODO(andrew) Placeholder home title and default description.
-  @home_title "Load Bearing Bits"
-  @default_description "Placeholder: TODO(andrew) write the site's default description."
+  @home_title "Load Bearing Bits: The algorithms you forgot are running everything"
+  @default_description "Short, hands-on walkthroughs of the algorithms behind everyday software: compression, search, scheduling, and more."
   # Search engines show roughly this many characters of a description; longer ones get cut.
   @description_max 155
 
@@ -105,8 +104,6 @@ defmodule LoadBearingBitsWeb.SEO do
   end
 
   @doc "JSON-LD for the About page: the person behind the site."
-  # Copied from Load Bearing Math with the site name swapped.
-  # TODO(andrew) The description and knowsAbout list are LBM's math-focused ones; adjust for Bits.
   def person_json_ld do
     %{
       "@context" => "https://schema.org",
@@ -116,14 +113,14 @@ defmodule LoadBearingBitsWeb.SEO do
       "description" =>
         "Software engineer with a systems focus who writes Load Bearing Bits and teaches math and computer science.",
       "knowsAbout" => [
-        "Mathematics",
         "Computer science",
-        "Linear algebra",
-        "Calculus",
-        "Differential equations",
-        "Probability",
-        "Optimization",
-        "Queueing theory",
+        "Algorithms",
+        "Data structures",
+        "Graph algorithms",
+        "String algorithms",
+        "Data compression",
+        "Algorithm analysis",
+        "Mathematics",
         "Systems engineering"
       ]
     }
