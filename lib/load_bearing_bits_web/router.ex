@@ -122,6 +122,16 @@ defmodule LoadBearingBitsWeb.Router do
       on_mount: {LoadBearingBitsWeb.TopicAuth, :linked_list_insertion_sort} do
       live "/linked-list-insertion-sort", LinkedListInsertionSortLive
     end
+
+    live_session :rsync, on_mount: {LoadBearingBitsWeb.TopicAuth, :rsync} do
+      live "/rsync", RsyncLive
+    end
+
+    live_session :outbreak_tree, on_mount: {LoadBearingBitsWeb.TopicAuth, :outbreak_tree} do
+      live "/outbreak-tree", OutbreakTreeLive
+      live "/outbreak-tree-prims-algorithm", OutbreakTreePrimsAlgorithmLive
+      live "/outbreak-tree-tracing-an-outbreak", OutbreakTreeTracingAnOutbreakLive
+    end
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
