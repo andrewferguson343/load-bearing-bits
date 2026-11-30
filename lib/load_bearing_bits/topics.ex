@@ -52,6 +52,31 @@ defmodule LoadBearingBits.Topics do
         }
       ]
     },
+    %{
+      id: :which_virus,
+      tags: [:strings, :searching],
+      collection: :algorithms,
+      kind: :series,
+      published_on: nil,
+      summary: nil,
+      featured: false,
+      prerequisites: [],
+      number: "16",
+      # TODO(andrew) Working title and lesson titles.
+      label: "Which Virus Is This?",
+      description: "How a lab names a virus without ever seeing it.",
+      lessons: [
+        %{key: :overview, number: "00", label: "Overview", path: "/which-virus"},
+        %{key: :dna_basics, number: "01", label: "DNA Basics", path: "/which-virus-dna-basics"},
+        %{key: :rabin_karp, number: "02", label: "Rabin-Karp", path: "/which-virus-rabin-karp"},
+        %{
+          key: :identifying_the_virus,
+          number: "03",
+          label: "Identifying the Virus",
+          path: "/which-virus-identifying-the-virus"
+        }
+      ]
+    },
     # Scaffold example: shows the shape of a two-part series and backs the test suite
     # (config/test.exs makes it public there). When a real topic replaces it, repoint the
     # `:example` / `/example` references in test/ and config/test.exs at that topic.

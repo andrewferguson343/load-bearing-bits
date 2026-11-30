@@ -1,0 +1,24 @@
+defmodule LoadBearingBitsWeb.WhichVirusLive do
+  @moduledoc "Article: Which Virus Is This?, lesson 00 (overview)."
+  use LoadBearingBitsWeb, :live_view
+
+  def mount(_params, _session, socket) do
+    {:ok, assign(socket, page_title: "Which Virus Is This?")}
+  end
+
+  def render(assigns) do
+    ~H"""
+    <Layouts.app flash={@flash} current_scope={assigns[:current_scope]}>
+      <div class="lbb-lesson">
+        <Layouts.lesson_toc active_topic={:which_virus} active_lesson={:overview} />
+        <div class="lbb-prose">
+          <h1 id="page-heading">Which Virus Is This?</h1>
+
+          <%!-- TODO(andrew) Overview. --%>
+          <p>Placeholder: TODO(andrew)</p>
+        </div>
+      </div>
+    </Layouts.app>
+    """
+  end
+end
